@@ -142,7 +142,13 @@ export function sportsEventJsonLd(m: Match): Json {
     name: m.title,
     startDate: m.date,
     eventStatus: "https://schema.org/EventScheduled",
-    location: { "@type": "StadiumOrArena", name: "Varanasi International Cricket Stadium" },
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: {
+      "@type": "StadiumOrArena",
+      name: "Varanasi International Cricket Stadium",
+      address: { "@type": "PostalAddress", addressLocality: "Ganjari, Varanasi", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
+    },
+    url: m.officialSourceUrl,
     ...(m.teams.length ? { competitor: m.teams.map((t) => ({ "@type": "SportsTeam", name: t })) } : {}),
   };
 }

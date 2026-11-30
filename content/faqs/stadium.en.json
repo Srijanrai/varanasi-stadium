@@ -1,15 +1,54 @@
 [
-  { "q": "Where exactly is the Varanasi cricket stadium?", "a": "At Ganjari, near Rajatalab, on the Prayagraj side of the city — not in the old city near the ghats. From Cantt station it's roughly 15–18 km by road, so plan it like a short trip out of town, not a walk from your hotel." },
-  { "q": "Is the Ganjari stadium the same as the Varanasi International Cricket Stadium?", "a": "Yes. The official name is Varanasi International Cricket Stadium. Locals and news reports call it the Ganjari stadium, after the village it stands in next to Rajatalab, and some reports just say Varanasi Cricket Stadium. They all mean this ground." },
-  { "q": "When will the Varanasi cricket stadium open?", "a": "There's no official opening date yet. Reports from mid-2026 put construction at around 90%, and the original May 2026 deadline has slipped. Most reports now expect it to be ready before IPL 2027, but that isn't confirmed. We update this page the day anything official changes." },
-  { "q": "When is the first match at the Varanasi stadium?", "a": "No match has been officially confirmed. You'll see talk of a Ranji Trophy game and WPL 2027 matches in the news, but until BCCI or UPCA announce a fixture, treat it as a possibility, not a plan. We'll update this page the day it's official." },
-  { "q": "How do I buy tickets?", "a": "You can't yet — nothing is on sale. When tickets open, they'll be sold only through the platform BCCI or UPCA names, and we'll link to it on our tickets page. We never sell tickets. If anyone is offering tickets for this stadium right now, it's a scam." },
-  { "q": "How many people can the stadium hold?", "a": "About 30,000 spectators, according to news reports." },
-  { "q": "How much did the stadium cost?", "a": "Reports put the cost at roughly ₹330–450 crore. The figures differ between sources, and no final official number has been published." },
-  { "q": "How do I get there from Cantt station or the airport?", "a": "By road — cab, app taxi or auto. It's roughly 15–18 km from Cantt and about 20–25 km from the airport. On match days, leave much earlier than your maps app suggests. Our how-to-reach page has the routes step by step and a leave-by planner." },
-  { "q": "Can I take the new ropeway to the stadium?", "a": "No. The Kashi ropeway is being built between Cantt and Godowlia inside the city; no official opening date has been announced yet. It will be handy for getting from the station to the ghats, but it doesn't go anywhere near Ganjari." },
-  { "q": "Is there parking at the stadium?", "a": "Official match-day parking details haven't been published yet. We'll add them as soon as they are. Until then, plan on a cab or shared transport rather than your own car." },
-  { "q": "Where should I stay for a match?", "a": "Near Cantt or Lanka if you want an easier drive to the stadium; near the ghats if the match is part of a longer Kashi trip and you don't mind a longer ride on match day." },
-  { "q": "Can I visit the stadium before it opens?", "a": "No. It's an active construction site, so the public can't go inside. You can see the floodlights from the highway near Rajatalab." },
-  { "q": "Is this the official stadium website?", "a": "No. This is an independent guide run by locals. We're not connected to BCCI, UPCA, IPL, WPL or any government body. For official announcements, always check their own websites." }
+  {
+    "q": "Where exactly is the Varanasi cricket stadium?",
+    "a": "At Ganjari, near Rajatalab, on the Prayagraj side of the city — not in the old city near the ghats. From Cantt station it's roughly 15–18 km by road, so plan it like a short trip out of town, not a walk from your hotel."
+  },
+  {
+    "q": "Is the Ganjari stadium the same as the Varanasi International Cricket Stadium?",
+    "a": "Yes. The official name is Varanasi International Cricket Stadium. Locals and news reports call it the Ganjari stadium, after the village it stands in next to Rajatalab, and some reports just say Varanasi Cricket Stadium. They all mean this ground."
+  },
+  {
+    "q": "When will the Varanasi cricket stadium open?",
+    "a": "It's in its final works: reports after the 18 November 2026 inspection put it at over 90% done. Reports say the inauguration is expected on 2 December 2026, but that date hasn't been formally confirmed. BCCI has already listed the first match here for 3 December. We update this page the day anything official changes."
+  },
+  {
+    "q": "When is the first match at the Varanasi stadium?",
+    "a": "3–6 December 2026: Uttar Pradesh Under-19 vs Pondicherry Under-19 in the Cooch Behar Trophy, a four-day domestic match, with play from 9:30 am. BCCI lists it on its match centre. Talk of WPL 2027 or IPL games here is still unconfirmed."
+  },
+  {
+    "q": "How do I buy tickets?",
+    "a": "You can't. Nothing is on sale, and no ticket sale has been announced for the first match (an Under-19 domestic game). If tickets are ever sold, it will be only through the platform BCCI or UPCA names, and we'll link to it on our tickets page. We never sell tickets. Anyone offering tickets for this stadium right now is running a scam."
+  },
+  {
+    "q": "How many people can the stadium hold?",
+    "a": "About 30,000 spectators, according to news reports."
+  },
+  {
+    "q": "How much did the stadium cost?",
+    "a": "Reports put the cost at roughly ₹330–450 crore. The figures differ between sources, and no final official number has been published."
+  },
+  {
+    "q": "How do I get there from Cantt station or the airport?",
+    "a": "By road — cab, app taxi or auto. It's roughly 15–18 km from Cantt and about 20–25 km from the airport. On match days, leave much earlier than your maps app suggests. Our how-to-reach page has the routes step by step and a leave-by planner."
+  },
+  {
+    "q": "Can I take the new ropeway to the stadium?",
+    "a": "No. The Kashi ropeway is being built between Cantt and Godowlia inside the city; no official opening date has been announced yet. It will be handy for getting from the station to the ghats, but it doesn't go anywhere near Ganjari."
+  },
+  {
+    "q": "Is there parking at the stadium?",
+    "a": "Official match-day parking details haven't been published yet. We'll add them as soon as they are. Until then, plan on a cab or shared transport rather than your own car."
+  },
+  {
+    "q": "Where should I stay for a match?",
+    "a": "Near Cantt or Lanka if you want an easier drive to the stadium; near the ghats if the match is part of a longer Kashi trip and you don't mind a longer ride on match day."
+  },
+  {
+    "q": "Can I visit the stadium before it opens?",
+    "a": "Not as a visitor. It's still a work site until it opens, and no public visiting arrangement has been announced. You can see the floodlights from the highway near Rajatalab."
+  },
+  {
+    "q": "Is this the official stadium website?",
+    "a": "No. This is an independent guide run by locals. We're not connected to BCCI, UPCA, IPL, WPL or any government body. For official announcements, always check their own websites."
+  }
 ]

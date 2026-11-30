@@ -54,8 +54,8 @@ export default function StadiumPage() {
       </div>
 
       <p className="mt-6 max-w-[62ch] text-[1.05rem] text-muted">
-        Varanasi&apos;s new Ganjari stadium is nearly built, but it isn&apos;t open and no match has been officially fixed. Here&apos;s
-        what&apos;s confirmed, what&apos;s only talk, and how to plan for the first game.
+        Varanasi&apos;s new Ganjari stadium is in its final works, and BCCI has listed its first match: an Under-19 Cooch
+        Behar Trophy game from 3 December 2026. Here&apos;s what&apos;s confirmed, what&apos;s only talk, and how to plan your visit.
       </p>
 
       <div className="mt-6">

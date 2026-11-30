@@ -40,7 +40,7 @@ export default function TicketsPage() {
         <p className="mt-1">
           {onSale
             ? "Buy only from the official link below."
-            : "No match at the Ganjari stadium has been officially announced, so no tickets exist yet."}
+            : "BCCI has listed the first match here (3 Dec, Under-19 Cooch Behar Trophy), but no ticket sale has been announced for it."}
         </p>
         {onSale && (
           <a
@@ -59,11 +59,11 @@ export default function TicketsPage() {
         {!onSale && (
           <>
             <p>
-              We get this question more than any other, so here&apos;s the straight answer: there are no tickets to buy yet.
-              Nobody — no agent, no Instagram page, no &quot;insider&quot; — has them.
+              We get this question more than any other, so here&apos;s the straight answer: there are no tickets to buy right
+              now. Nobody — no agent, no Instagram page, no &quot;insider&quot; — has them.
             </p>
             <p>
-              When a match is officially announced, tickets will be sold only through the platform BCCI or UPCA chooses.
+              If tickets are sold for a match here, it will be only through the platform BCCI or UPCA chooses.
               The moment that happens, we&apos;ll put the link at the top of this page.
             </p>
           </>
@@ -78,7 +78,7 @@ export default function TicketsPage() {
         <SectionHeading>Varanasi cricket stadium ticket price</SectionHeading>
         <div className="prose-local max-w-[68ch]">
           <p>
-            There is no ticket price yet, because there is no match. Prices are set by the organisers for each match,
+            There is no ticket price yet: none has been published for any match here. Prices are set by the organisers for each match,
             so a Ranji Trophy game, an IPL match and a WPL match will all be priced differently, by different people.
           </p>
           <p>

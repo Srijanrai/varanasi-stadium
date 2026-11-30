@@ -119,7 +119,7 @@ export default function HomePage() {
               <div className="absolute inset-y-0 left-0 flex max-w-md flex-col justify-end p-5 text-white sm:justify-center sm:p-8">
                 <p className="text-xs font-semibold tracking-[0.14em] text-gold">GANJARI, RAJATALAB</p>
                 <h3 className="mt-1 text-[clamp(1.25rem,3.5vw,1.9rem)] font-extrabold leading-tight">Varanasi International Cricket Stadium</h3>
-                <p className="mt-1 text-sm text-white/80">About 30,000 seats, nearly built.</p>
+                <p className="mt-1 text-sm text-white/80">About 30,000 seats. First match 3 Dec 2026.</p>
                 <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-gold">
                   Full stadium guide <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -143,8 +143,8 @@ export default function HomePage() {
           />
           <InfoCard
             Icon={IconTicket}
-            title="No tickets exist yet"
-            body="No match has been officially announced. Anyone selling tickets for this stadium today is running a scam."
+            title="No tickets on sale"
+            body="The first match (3 Dec, Under-19) is listed by BCCI, but no ticket sale has been announced. Anyone selling tickets for this stadium today is running a scam."
             href="/stadium/tickets/"
             cta="How tickets will work"
           />

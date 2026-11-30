@@ -16,13 +16,13 @@ export function StatusBoard({
 }) {
   const hi = lang === "hi";
   const t = hi
-    ? { built: "निर्माण", match: "पहला मैच", tickets: "टिकट", none: "घोषित नहीं", noSale: "बिक्री शुरू नहीं", onSale: "बिक्री जारी", checked: "आख़िरी जाँच", builtNote: "2026 के बीच की ख़बरों के अनुसार", matchNote: "अभी कोई आधिकारिक तारीख़ नहीं", ticketNote: "हम टिकट नहीं बेचते" }
-    : { built: "Construction progress", match: "First match", tickets: "Tickets", none: "Not announced", noSale: "Not on sale", onSale: "On sale", checked: "Last checked", builtNote: "Nearly built, per mid-2026 reports.", matchNote: "No official date yet.", ticketNote: "We never sell tickets." };
+    ? { built: "निर्माण", match: "पहला मैच", tickets: "टिकट", none: "घोषित नहीं", noSale: "बिक्री शुरू नहीं", onSale: "बिक्री जारी", checked: "आख़िरी जाँच", builtNote: "90% से ज़्यादा, आख़िरी काम जारी", matchNote: "अभी कोई आधिकारिक तारीख़ नहीं", matchSet: "BCCI की सूची के अनुसार", ticketNote: "हम टिकट नहीं बेचते" }
+    : { built: "Construction progress", match: "First match", tickets: "Tickets", none: "Not announced", noSale: "Not on sale", onSale: "On sale", checked: "Last checked", builtNote: "Over 90%, final works under way.", matchNote: "No official date yet.", matchSet: "Listed by BCCI.", ticketNote: "We never sell tickets." };
   const ticketsOpen = stadium.ticketStatus === "on-sale";
 
   const cards = [
     { label: t.built, value: `~ ${stadium.progressPercent}%`, note: t.builtNote, href: "/stadium/construction-updates/", Icon: IconCrane, danger: false, progress: stadium.progressPercent },
-    { label: t.match, value: nextMatch?.date ? formatDate(nextMatch.date, hi ? "hi-IN" : "en-IN") : t.none, note: t.matchNote, href: hi ? "/hi/stadium/matches/" : "/stadium/matches/", Icon: IconCalendar, danger: false, redIcon: true },
+    { label: t.match, value: nextMatch?.date ? formatDate(nextMatch.date, hi ? "hi-IN" : "en-IN") : t.none, note: nextMatch ? t.matchSet : t.matchNote, href: hi ? "/hi/stadium/matches/" : "/stadium/matches/", Icon: IconCalendar, danger: false, redIcon: true },
     { label: t.tickets, value: ticketsOpen ? t.onSale : t.noSale, note: t.ticketNote, href: hi ? "/hi/stadium/tickets/" : "/stadium/tickets/", Icon: IconTicket, danger: !ticketsOpen },
   ];
 
