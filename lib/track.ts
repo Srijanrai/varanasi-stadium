@@ -8,7 +8,8 @@ export type TrackEvent =
   | "list_business_click"
   | "share_whatsapp"
   | "planner_used"
-  | "affiliate_click";
+  | "affiliate_click"
+  | "discover_click"; // a tap on a "what next" card: params { from, to }
 
 type Params = Record<string, string | number | undefined>;
 

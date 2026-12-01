@@ -3,10 +3,13 @@ import { CATEGORY_ICONS, IconStadium } from "./icons";
 import type { CategoryConfig } from "@/lib/categories";
 
 /** Category shortcuts: gold icon in a soft circle, name, and a one-line description (desktop). */
-export function CategoryTabs({ categories, active }: { categories: CategoryConfig[]; active?: string }) {
-  const tabs = [
+type Tab = { href: string; label: string; long: string; tagline: string; Icon: (p: { className?: string }) => React.ReactElement; key: string };
+
+export function CategoryTabs({ categories, active, extra = [] }: { categories: CategoryConfig[]; active?: string; /** More sections to show after the categories, e.g. Festivals and Guides on the home page */ extra?: Tab[] }) {
+  const tabs: Tab[] = [
     { href: "/stadium/", label: "Stadium", long: "Stadium Guide", tagline: "Status, matches, tickets", Icon: IconStadium, key: "stadium" },
     ...categories.map((c) => ({ href: `/${c.path}/`, label: c.shortLabel, long: c.label, tagline: c.tagline, Icon: CATEGORY_ICONS[c.type], key: c.path })),
+    ...extra,
   ];
   return (
     <nav aria-label="Categories" className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">

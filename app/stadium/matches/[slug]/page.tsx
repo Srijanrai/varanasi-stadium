@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { AlertCta } from "@/components/AlertCta";
 import { ShareWhatsApp } from "@/components/ShareWhatsApp";
 import { Breadcrumbs, Container, FaqList, PageIntro, QuickAnswers, SectionHeading } from "@/components/ui";
+import { StadiumNext } from "@/components/StadiumNext";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -165,6 +166,7 @@ export default async function MatchPage({ params }: Params) {
         <p className="mt-2 text-xs text-muted">Road distances; ones marked &quot;about&quot; are estimates.</p>
       </section>
 
+      <StadiumNext current="match" />
       <section className="mt-12" aria-labelledby="faq">
         <SectionHeading id="faq">Questions about this match</SectionHeading>
         <FaqList faqs={faqs} checked={stadium.lastChecked} />

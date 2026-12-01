@@ -16,7 +16,7 @@ import { StadiumImage } from "@/components/StadiumImage";
 import { TrackedLink } from "@/components/TrackedLink";
 import { WhatsAppIcon } from "@/components/ShareWhatsApp";
 import { Container, SectionHeading } from "@/components/ui";
-import { IconChevron, IconPin, IconTicket, IconRoute } from "@/components/icons";
+import { IconCalendar, IconChevron, IconCompass, IconPin, IconTicket, IconRoute } from "@/components/icons";
 import type { ListingType } from "@/lib/schema/listing";
 
 export const metadata = pageMeta({
@@ -119,7 +119,13 @@ export default function HomePage() {
       </Container>
 
       <Container className="mt-8">
-        <CategoryTabs categories={categories} />
+        <CategoryTabs
+          categories={categories}
+          extra={[
+            ...(getPosts("festivals").length ? [{ href: "/festivals/", label: "Festivals", long: "Festivals", tagline: "Dates & what to expect", Icon: IconCalendar, key: "festivals" }] : []),
+            ...(guides.length ? [{ href: "/guides/", label: "Guides", long: "Guides", tagline: "Aarti, boats & tips", Icon: IconCompass, key: "guides" }] : []),
+          ]}
+        />
       </Container>
 
       {/* Status */}

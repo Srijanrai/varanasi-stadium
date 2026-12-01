@@ -10,6 +10,7 @@ import { ShareWhatsApp } from "@/components/ShareWhatsApp";
 import { StadiumImage } from "@/components/StadiumImage";
 import { IconCalendar, IconCrane, IconRoute, IconTicket } from "@/components/icons";
 import { Breadcrumbs, Container, FaqList, SectionHeading } from "@/components/ui";
+import { StadiumNext } from "@/components/StadiumNext";
 
 export const metadata = pageMeta({
   title: "वाराणसी क्रिकेट स्टेडियम (गंजारी स्टेडियम) – कब खुलेगा, मैच कब है, टिकट",
@@ -98,6 +99,7 @@ export default function HindiStadiumPage() {
           <p className="mt-2 text-xs text-muted">आख़िरी जाँच: {formatDate(s.lastChecked, "hi-IN")}</p>
         </section>
 
+        <StadiumNext current="stadium" lang="hi" />
         <section className="mt-12 max-w-3xl" aria-labelledby="faq">
           <SectionHeading id="faq">लोग क्या पूछते हैं</SectionHeading>
           <FaqList faqs={faqs} />

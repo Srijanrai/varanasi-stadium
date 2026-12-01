@@ -12,6 +12,7 @@ import { StadiumImage } from "@/components/StadiumImage";
 import { STAY_PRESETS, StayBoxSection } from "@/components/StayBoxServer";
 import { IconCalendar, IconCrane, IconRoute, IconTicket } from "@/components/icons";
 import { Breadcrumbs, Container, FaqList, QuickAnswers, SectionHeading, Sources } from "@/components/ui";
+import { StadiumNext } from "@/components/StadiumNext";
 
 export const metadata = pageMeta({
   title: "Varanasi International Cricket Stadium (Ganjari) – status, matches",
@@ -126,6 +127,7 @@ export default function StadiumPage() {
         />
       </div>
 
+      <StadiumNext current="stadium" />
       <section className="mt-12" aria-labelledby="faq">
         <SectionHeading id="faq">Questions people ask</SectionHeading>
         <FaqList faqs={faqs} checked={stadium.lastChecked} />

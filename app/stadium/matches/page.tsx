@@ -6,6 +6,7 @@ import { formatDate, formatDateRange } from "@/lib/format";
 import { JsonLd } from "@/components/JsonLd";
 import { AlertCta } from "@/components/AlertCta";
 import { Breadcrumbs, Container, FaqList, PageIntro, SectionHeading } from "@/components/ui";
+import { StadiumNext } from "@/components/StadiumNext";
 
 export const metadata = pageMeta({
   title: "Varanasi Cricket Stadium match schedule – announced fixtures",
@@ -82,6 +83,8 @@ export default function MatchesPage() {
           </ul>
         </section>
       )}
+
+      <StadiumNext current="matches" />
 
       {faqs.length > 0 && (
         <section className="mt-12" aria-labelledby="faq">

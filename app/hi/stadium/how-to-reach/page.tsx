@@ -11,6 +11,7 @@ import { AlertCta } from "@/components/AlertCta";
 import { ShareWhatsApp } from "@/components/ShareWhatsApp";
 import { Breadcrumbs, Container, FaqList, PageIntro, SectionHeading } from "@/components/ui";
 import { IconBus, IconPin, IconPlane, IconRoute } from "@/components/icons";
+import { StadiumNext } from "@/components/StadiumNext";
 
 export const metadata = pageMeta({
   title: "गंजारी स्टेडियम कैसे पहुँचें – कैंट, घाट और एयरपोर्ट से रास्ते और दूरी",
@@ -163,6 +164,7 @@ export default function HindiHowToReachPage() {
           </ul>
         </section>
 
+        <StadiumNext current="how-to-reach" lang="hi" />
         <section className="mt-14 max-w-3xl" aria-labelledby="faq">
           <SectionHeading id="faq">पहुँचने से जुड़े सवाल</SectionHeading>
           <FaqList faqs={faqs} />

@@ -10,6 +10,7 @@ import { AlertCta } from "@/components/AlertCta";
 import { ShareWhatsApp } from "@/components/ShareWhatsApp";
 import { Breadcrumbs, Container, FaqList, PageIntro, SectionHeading } from "@/components/ui";
 import { IconBus, IconPin, IconPlane, IconRoute } from "@/components/icons";
+import { StadiumNext } from "@/components/StadiumNext";
 
 export const metadata = pageMeta({
   title: "How to reach Varanasi Cricket Stadium (Ganjari) – routes & timings",
@@ -168,6 +169,7 @@ export default function HowToReachPage() {
         </ul>
       </section>
 
+      <StadiumNext current="how-to-reach" />
       <section className="mt-14" aria-labelledby="faq">
         <SectionHeading id="faq">Questions about getting there</SectionHeading>
         <FaqList faqs={faqs} checked={getStadium().lastChecked} />

@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { AlertCta } from "@/components/AlertCta";
 import { ShareWhatsApp } from "@/components/ShareWhatsApp";
 import { Breadcrumbs, Container, FaqList, PageIntro, SectionHeading } from "@/components/ui";
+import { StadiumNext } from "@/components/StadiumNext";
 
 export const metadata = pageMeta({
   title: "वाराणसी स्टेडियम में मैच कब है? – घोषित मैच और शेड्यूल",
@@ -84,6 +85,8 @@ export default function HindiMatchesPage() {
             </ul>
           </section>
         )}
+
+        <StadiumNext current="matches" lang="hi" />
 
         {faqs.length > 0 && (
           <section className="mt-12 max-w-3xl" aria-labelledby="faq">

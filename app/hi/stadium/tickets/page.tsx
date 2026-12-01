@@ -7,6 +7,7 @@ import { formatDate } from "@/lib/format";
 import { AlertCta } from "@/components/AlertCta";
 import { ShareWhatsApp } from "@/components/ShareWhatsApp";
 import { Breadcrumbs, Container, FaqList, PageIntro, SectionHeading } from "@/components/ui";
+import { StadiumNext } from "@/components/StadiumNext";
 
 export const metadata = pageMeta({
   title: "वाराणसी स्टेडियम टिकट – कब मिलेंगे, कीमत, कहाँ से ख़रीदें",
@@ -99,6 +100,7 @@ export default function HindiTicketsPage() {
           </ol>
         </section>
 
+        <StadiumNext current="tickets" lang="hi" />
         <section className="mt-12 max-w-3xl" aria-labelledby="faq">
           <SectionHeading id="faq">टिकट के सवाल</SectionHeading>
           <FaqList faqs={getFaqs("tickets.hi")} />

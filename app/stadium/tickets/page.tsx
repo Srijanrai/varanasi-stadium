@@ -6,6 +6,7 @@ import { formatDate } from "@/lib/format";
 import { AlertCta } from "@/components/AlertCta";
 import { ShareWhatsApp } from "@/components/ShareWhatsApp";
 import { Breadcrumbs, Container, FaqList, PageIntro, SectionHeading } from "@/components/ui";
+import { StadiumNext } from "@/components/StadiumNext";
 
 export const metadata = pageMeta({
   title: "Varanasi cricket stadium tickets – price, sale date, how to buy",
@@ -104,6 +105,7 @@ export default function TicketsPage() {
         </ol>
       </section>
 
+      <StadiumNext current="tickets" />
       <section className="mt-12" aria-labelledby="faq">
         <SectionHeading id="faq">Ticket questions</SectionHeading>
         <FaqList faqs={getFaqs("tickets.en")} checked={s.lastChecked} />

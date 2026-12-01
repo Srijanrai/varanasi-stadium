@@ -5,6 +5,7 @@ import { webPageJsonLd } from "@/lib/seo/jsonld";
 import { formatDate } from "@/lib/format";
 import { AlertCta } from "@/components/AlertCta";
 import { Breadcrumbs, Container, PageIntro, Sources } from "@/components/ui";
+import { StadiumNext } from "@/components/StadiumNext";
 
 export const metadata = pageMeta({
   title: "Varanasi Stadium construction updates – latest progress",
@@ -61,6 +62,7 @@ export default function ConstructionUpdatesPage() {
         ))}
       </ol>
 
+      <StadiumNext current="updates" />
       <div className="mt-14">
         <AlertCta from="construction" />
       </div>
