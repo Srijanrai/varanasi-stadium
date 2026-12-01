@@ -14,7 +14,9 @@ import { getPosts } from "@/lib/data/content";
 
 // Figtree for all Latin text; Hind covers Devanagari (Figtree has no Hindi glyphs).
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
-const hind = Hind({ weight: ["400", "500", "600"], subsets: ["devanagari"], variable: "--font-hind", display: "swap" });
+// Hind isn't preloaded: most pages are English and never use it, and three extra font downloads delayed the first paint.
+// Hindi pages show the phone's own Devanagari font for a moment, then swap.
+const hind = Hind({ weight: ["400", "500", "600"], subsets: ["devanagari"], variable: "--font-hind", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

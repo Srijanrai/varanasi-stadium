@@ -130,8 +130,9 @@ export function ListingList({ listings, chips }: { listings: ListingWithDistance
 export function ListingRail({ listings, label = "Places" }: { listings: ListingWithDistances[]; label?: string }) {
   return (
     <Rail label={label}>
-      {listings.map((l, i) => (
-        <PhotoCard key={l.id} listing={l} priority={i < 2} />
+      {/* Rails always sit below the first screen, so their photos load as the visitor scrolls, not ahead of the page's main image. */}
+      {listings.map((l) => (
+        <PhotoCard key={l.id} listing={l} />
       ))}
     </Rail>
   );
