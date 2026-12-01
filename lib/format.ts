@@ -3,6 +3,13 @@ export function formatDate(iso: string, locale: "en-IN" | "hi-IN" = "en-IN") {
   return d.toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 }
 
+/** "3–6 Dec 2026" for a multi-day match, or a single date. Same-month ranges only shorten; others show both dates. */
+export function formatDateRange(startIso: string, endIso?: string, locale: "en-IN" | "hi-IN" = "en-IN") {
+  if (!endIso || endIso.slice(0, 10) === startIso.slice(0, 10)) return formatDate(startIso, locale);
+  if (startIso.slice(0, 7) !== endIso.slice(0, 7)) return `${formatDate(startIso, locale)} – ${formatDate(endIso, locale)}`;
+  return `${Number(startIso.slice(8, 10))}–${formatDate(endIso, locale)}`;
+}
+
 export function formatPriceRange(min?: number, max?: number) {
   if (!min && !max) return null;
   const f = (n: number) => `₹${n.toLocaleString("en-IN")}`;

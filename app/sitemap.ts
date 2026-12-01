@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
 import { getLiveCategories, getListings, isAreaIndexable } from "@/lib/data/listings";
 import { getLiveCollections } from "@/lib/data/collections";
-import { getAreas, getPosts, getStadium } from "@/lib/data/content";
+import { getAreas, getMatches, getPosts, getStadium } from "@/lib/data/content";
 import { listingUrl } from "@/lib/seo/jsonld";
 import { HINDI_LISTING_PAIRS } from "@/lib/hindi";
 
@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pair("/stadium/how-to-reach/", "/hi/stadium/how-to-reach/", 0.9, 0.8),
     ...pair("/stadium/tickets/", "/hi/stadium/tickets/", 0.8, 0.7),
     ...pair("/stadium/matches/", "/hi/stadium/matches/", 0.8, 0.7),
+    ...getMatches().map((m) => ({ url: absoluteUrl(`/stadium/matches/${m.slug}/`), lastModified: stadiumDate, priority: 0.8 })),
     { url: absoluteUrl("/stadium/construction-updates/"), lastModified: stadiumDate },
     ...(getListings().length ? [{ url: absoluteUrl("/areas/") }] : []),
     ...(getLiveCategories().length ? [{ url: absoluteUrl("/explore/"), priority: 0.8 }] : []),

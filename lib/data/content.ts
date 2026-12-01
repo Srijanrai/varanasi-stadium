@@ -80,9 +80,15 @@ export const getMatches = cache((): Match[] =>
     .sort((a, b) => (a.date ?? "9999").localeCompare(b.date ?? "9999")),
 );
 
+/** The next announced match, or the one being played now (a multi-day match counts until its last day ends). */
 export function getNextMatch(now = new Date()) {
-  return getMatches().find((m) => m.status === "announced" && m.date && new Date(m.date) > now);
+  return getMatches().find((m) => {
+    if (m.status !== "announced" || !m.date) return false;
+    const lastDay = m.endDate ?? m.date.slice(0, 10);
+    return new Date(`${lastDay}T23:59:59+05:30`) > now;
+  });
 }
+export const getMatch = (slug: string) => getMatches().find((m) => m.slug === slug);
 
 /* ---------- Guides & blog (Markdown) ---------- */
 

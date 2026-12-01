@@ -141,6 +141,7 @@ export function sportsEventJsonLd(m: Match): Json {
     "@type": "SportsEvent",
     name: m.title,
     startDate: m.date,
+    ...(m.endDate ? { endDate: m.endDate } : {}),
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {

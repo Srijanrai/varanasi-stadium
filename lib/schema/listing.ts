@@ -151,6 +151,12 @@ export const MatchSchema = z.object({
   competition: z.string(),
   teams: z.array(z.string()).default([]),
   date: z.string().nullable(), // ISO datetime with +05:30 offset
+  /** Last day of a multi-day match, YYYY-MM-DD. */
+  endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  /** Day-by-day notes during the match, newest facts only from an official scorecard. */
+  log: z.array(z.object({ date: z.string(), text: z.string() })).default([]),
+  /** Final result line, once the match is over. */
+  result: z.string().optional(),
   status: z.enum(["announced", "tentative", "completed"]),
   officialSourceUrl: z.string().url(),
   ticketUrl: z.string().url().optional(),

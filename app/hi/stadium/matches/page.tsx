@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getFaqs, getMatches, getStadium } from "@/lib/data/content";
 import { pageMeta } from "@/lib/seo/meta";
 import { sportsEventJsonLd , webPageJsonLd } from "@/lib/seo/jsonld";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatDateRange } from "@/lib/format";
 import { JsonLd } from "@/components/JsonLd";
 import { AlertCta } from "@/components/AlertCta";
 import { ShareWhatsApp } from "@/components/ShareWhatsApp";
@@ -54,9 +54,13 @@ export default function HindiMatchesPage() {
           <ul className="divide-y divide-border border-y border-border">
             {upcoming.map((m) => (
               <li key={m.id} className="grid gap-2 py-5 sm:grid-cols-[10rem_1fr]">
-                <p className="font-bold text-[1.75rem]">{m.date ? formatDate(m.date, "hi-IN") : "तारीख़ तय नहीं"}</p>
+                <p className="font-bold text-[1.75rem]">{m.date ? formatDateRange(m.date, m.endDate, "hi-IN") : "तारीख़ तय नहीं"}</p>
                 <div>
-                  <h2 className="text-[1.55rem]">{m.title}</h2>
+                  <h2 className="text-[1.55rem]">
+                    <Link href={`/stadium/matches/${m.slug}/`} className="hover:underline">
+                      {m.title}
+                    </Link>
+                  </h2>
                   <p className="text-muted">{m.competition}</p>
                   <a href={m.officialSourceUrl} target="_blank" rel="noopener nofollow" className="text-sm underline">
                     आधिकारिक घोषणा

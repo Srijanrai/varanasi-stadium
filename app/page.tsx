@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { getNextMatch, getPosts, getSiteImages, getStadium } from "@/lib/data/content";
+import { getMatches, getNextMatch, getPosts, getSiteImages, getStadium } from "@/lib/data/content";
 import { getListing, getListings, getLiveCategories } from "@/lib/data/listings";
 import { getSearchIndex } from "@/lib/data/search";
 import { pageMeta } from "@/lib/seo/meta";
 import { SITE } from "@/lib/site";
 import { LANDMARKS, roadKmEstimate } from "@/lib/geo";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatDateRange } from "@/lib/format";
 import { StatusBoard } from "@/components/StatusBoard";
 import { AlertCta } from "@/components/AlertCta";
 import { ListingRail } from "@/components/ListingRow";
@@ -45,6 +45,13 @@ export default function HomePage() {
   const categories = getLiveCategories();
   const posts = getPosts("blog").slice(0, 3);
   const guides = getPosts("guides").slice(0, 3);
+  const nextMatch = getNextMatch();
+  const firstEver = !getMatches().some((m) => m.status === "completed");
+  // Newest stadium updates, and the next festival if one is within about two months.
+  const latest = [...stadium.updates].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  const today = new Date().toISOString().slice(0, 10);
+  const soon = new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10);
+  const festival = getPosts("festivals").find((p) => p.event && (p.event.endDate ?? p.event.startDate) >= today && p.event.startDate <= soon);
   const ropewayLive = Boolean(getListing("transport", "kashi-ropeway"));
   const canttKm = Math.round(roadKmEstimate(LANDMARKS.cantt.geo, LANDMARKS.stadium.geo));
   const aartiGhat = getListing("ghat", "dashashwamedh-ghat");
@@ -72,16 +79,24 @@ export default function HomePage() {
           <div className="absolute inset-x-0 bottom-0 sm:inset-y-0 sm:flex sm:items-center">
             <div className="mx-auto w-full max-w-6xl px-5 pb-20 text-white sm:px-6 sm:pb-6">
               <p className="text-xs font-semibold tracking-[0.14em] text-gold">GANJARI, VARANASI</p>
-              <h1 className="mt-3 max-w-[16ch] text-[clamp(2.3rem,5.2vw,3.9rem)] leading-[1.08]">
-                The new home of cricket in <span className="text-gold">Kashi</span>
-              </h1>
+              {nextMatch?.date ? (
+                <h1 className="mt-3 max-w-[16ch] text-[clamp(2.3rem,5.2vw,3.9rem)] leading-[1.08]">
+                  {firstEver ? "Varanasi stadium's first match:" : "Next match at Varanasi stadium:"}{" "}
+                  <span className="text-gold">{formatDateRange(nextMatch.date, nextMatch.endDate).replace(/ \d{4}$/, "")}</span>
+                </h1>
+              ) : (
+                <h1 className="mt-3 max-w-[16ch] text-[clamp(2.3rem,5.2vw,3.9rem)] leading-[1.08]">
+                  The new home of cricket in <span className="text-gold">Kashi</span>
+                </h1>
+              )}
               <p className="mt-4 max-w-[44ch] text-[0.98rem] text-white/85 sm:text-[1.05rem]">
-                Getting to the stadium, where to stay, and how to spend the hours around the match in the world&apos;s oldest
-                living city.
+                {nextMatch
+                  ? `${nextMatch.title}, ${nextMatch.competition.split(",")[0]}. Plus getting to the stadium, where to stay, and what to do around the match in Kashi.`
+                  : "Getting to the stadium, where to stay, and how to spend the hours around the match in the world's oldest living city."}
               </p>
               <div className="mt-6 flex gap-2.5 sm:gap-3">
-                <Link href="/stadium/how-to-reach/" className="btn btn-gold !min-h-10 !px-3.5 text-[0.78rem] whitespace-nowrap sm:!min-h-12 sm:!px-5 sm:text-[0.92rem]">
-                  Plan your match day <IconChevron className="h-4 w-4" />
+                <Link href={nextMatch ? `/stadium/matches/${nextMatch.slug}/` : "/stadium/how-to-reach/"} className="btn btn-gold !min-h-10 !px-3.5 text-[0.78rem] whitespace-nowrap sm:!min-h-12 sm:!px-5 sm:text-[0.92rem]">
+                  {nextMatch ? "Match details" : "Plan your match day"} <IconChevron className="h-4 w-4" />
                 </Link>
                 {SITE.whatsappChannelUrl && (
                 <TrackedLink href={SITE.whatsappChannelUrl} target="_blank" rel="noopener" event="alert_signup" params={{ from: "home-hero" }} className="btn btn-outline-light !min-h-10 !px-3.5 text-[0.78rem] whitespace-nowrap sm:!min-h-12 sm:!px-5 sm:text-[0.92rem]">
@@ -127,7 +142,34 @@ export default function HomePage() {
             </StadiumImage>
           </Link>
         )}
-        <StatusBoard stadium={stadium} nextMatch={getNextMatch()} />
+        <StatusBoard stadium={stadium} nextMatch={nextMatch} />
+      </Container>
+
+      {/* Latest: dated stadium news, so a returning visitor sees what changed */}
+      <Container className="mt-10">
+        <SectionHeading sub="Dated updates, each with its source." action={{ href: "/stadium/construction-updates/", label: "All stadium updates" }}>
+          Latest
+        </SectionHeading>
+        <ul className="card divide-y divide-border px-4 sm:px-5">
+          {latest.map((u) => (
+            <li key={u.date + u.title}>
+              <Link href="/stadium/construction-updates/" className="group grid gap-0.5 py-3.5 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+                <time dateTime={u.date} className="text-sm text-muted">{formatDate(u.date)}</time>
+                <span className="font-semibold group-hover:text-gold-ink">{u.title}</span>
+              </Link>
+            </li>
+          ))}
+          {festival?.event && (
+            <li>
+              <Link href={`/festivals/${festival.slug}/`} className="group grid gap-0.5 py-3.5 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+                <span className="text-sm text-muted">Coming up</span>
+                <span className="font-semibold group-hover:text-gold-ink">
+                  {festival.event.name}: {formatDate(festival.event.startDate)}
+                </span>
+              </Link>
+            </li>
+          )}
+        </ul>
       </Container>
 
       {/* Before you set out */}
