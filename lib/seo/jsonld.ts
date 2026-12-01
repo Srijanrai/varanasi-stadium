@@ -5,6 +5,20 @@ import { getCategoryByType } from "../categories";
 
 type Json = Record<string, unknown>;
 
+/**
+ * Every field Google's Events report asks for. An event must either carry each one or name it in `omitted`
+ * with the reason, so a missing field is always a decision and never an oversight. Fails the build otherwise.
+ */
+const EVENT_FIELDS = ["name", "startDate", "endDate", "location", "description", "image", "eventStatus", "organizer", "performer", "offers"] as const;
+type EventField = (typeof EVENT_FIELDS)[number];
+function checkedEvent(event: Json, omitted: Partial<Record<EventField, string>> = {}): Json {
+  const empty = (v: unknown) => v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0);
+  const missing = EVENT_FIELDS.filter((f) => empty(event[f]) && !omitted[f]);
+  if (missing.length)
+    throw new Error(`Event markup for "${String(event.name)}" is missing: ${missing.join(", ")}. Add the field, or list it as omitted with a reason in lib/seo/jsonld.ts.`);
+  return event;
+}
+
 export function listingUrl(l: { type: ListingWithDistances["type"]; slug: string }) {
   return `/${getCategoryByType(l.type).path}/${l.slug}/`;
 }
@@ -136,12 +150,12 @@ export function faqJsonLd(faqs: { q: string; a: string }[]): Json {
 }
 
 export function sportsEventJsonLd(m: Match): Json {
-  return {
+  return checkedEvent({
     "@context": "https://schema.org",
     "@type": "SportsEvent",
     name: m.title,
     startDate: m.date,
-    ...(m.endDate ? { endDate: m.endDate } : {}),
+    endDate: m.endDate ?? m.date?.slice(0, 10),
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
@@ -150,8 +164,17 @@ export function sportsEventJsonLd(m: Match): Json {
       address: { "@type": "PostalAddress", addressLocality: "Ganjari, Varanasi", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
     },
     url: m.officialSourceUrl,
-    ...(m.teams.length ? { competitor: m.teams.map((t) => ({ "@type": "SportsTeam", name: t })) } : {}),
-  };
+    description: `${m.title}, ${m.competition}, at the Varanasi International Cricket Stadium, Ganjari.`,
+    image: [absoluteUrl("/opengraph-image")],
+    // BCCI runs the domestic competitions and publishes the fixture we link to.
+    organizer: { "@type": "SportsOrganization", name: "Board of Control for Cricket in India (BCCI)", url: "https://www.bcci.tv" },
+    ...(m.teams.length
+      ? {
+          competitor: m.teams.map((t) => ({ "@type": "SportsTeam", name: t })),
+          performer: m.teams.map((t) => ({ "@type": "SportsTeam", name: t })),
+        }
+      : {}),
+  }, { offers: "ticket details are added only once an official sale exists" });
 }
 
 export function articleJsonLd(p: { title: string; summary: string; publishedAt: string; updatedAt: string; author: string; photos?: { src: string }[] }, path: string): Json {
@@ -176,7 +199,7 @@ export function eventJsonLd(
   path: string,
   placeName?: string,
 ): Json {
-  return {
+  return checkedEvent({
     "@context": "https://schema.org",
     "@type": "Event",
     name: e.name,
@@ -186,6 +209,8 @@ export function eventJsonLd(
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     isAccessibleForFree: true,
+    // Public festivals on the ghats: no ticket, so the "offer" is free entry.
+    offers: { "@type": "Offer", price: 0, priceCurrency: "INR", availability: "https://schema.org/InStock", url: absoluteUrl(path) },
     location: {
       "@type": "Place",
       name: placeName ? `${placeName}, Varanasi` : "Varanasi",
@@ -193,5 +218,5 @@ export function eventJsonLd(
     },
     url: absoluteUrl(path),
     ...(p.photos?.length ? { image: p.photos.map((x) => absoluteUrl(x.src)) } : {}),
-  };
+   }, { organizer: "a public religious festival has no organiser", performer: "a public religious festival has no performers" });
 }
