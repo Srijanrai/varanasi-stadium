@@ -21,6 +21,7 @@ export default function CreditsPage() {
     ...(site.aarti ? [{ photo: site.aarti, usedOn: { label: "Home page (Ganga aarti)", href: "/" } }] : []),
     ...(site.stadium ? [{ photo: site.stadium, usedOn: { label: "Stadium guide and home page (desktop)", href: "/stadium/" } }] : []),
     ...(site.stadiumMobile ? [{ photo: site.stadiumMobile, usedOn: { label: "Stadium guide and home page (phones)", href: "/stadium/" } }] : []),
+    ...(site.brabourne ? [{ photo: site.brabourne, usedOn: { label: "WPL 2027 page", href: "/stadium/wpl-2027/" } }] : []),
     ...getListings().flatMap((l) => l.photos.map((photo) => ({ photo, usedOn: { label: l.name, href: listingUrl(l) } }))),
     ...(["guides", "festivals", "blog"] as const).flatMap((k) =>
       getPosts(k)

@@ -226,5 +226,5 @@ export const getFaqs = cache((name: string): Faq[] => {
 /* ---------- Site-wide photos (hero etc.) ---------- */
 
 export const getSiteImages = cache(() =>
-  readJson("site-images.json", z.object({ hero: PhotoSchema, aarti: PhotoSchema.optional(), stadium: PhotoSchema.optional(), stadiumMobile: PhotoSchema.optional() })),
+  readJson("site-images.json", z.object({ hero: PhotoSchema, aarti: PhotoSchema.optional(), stadium: PhotoSchema.optional(), stadiumMobile: PhotoSchema.optional(), brabourne: PhotoSchema.optional() })),
 );

@@ -1,3 +1,5 @@
+import { StadiumImage } from "@/components/StadiumImage";
+import { getSiteImages } from "@/lib/data/content";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getMatch, getMatches, getRoutes, getStadium } from "@/lib/data/content";
@@ -31,6 +33,7 @@ export async function generateMetadata({ params }: Params) {
     title: `${m.title}, ${when} – Varanasi stadium match`,
     description: `${m.title} at the Varanasi International Cricket Stadium, Ganjari: ${when}. Dates, start time, how to reach, what's known about entry, and where to follow the score.`,
     path: `/stadium/matches/${m.slug}/`,
+    hindiPath: `/hi/stadium/matches/${m.slug}/`,
   });
 }
 
@@ -96,6 +99,15 @@ export default async function MatchPage({ params }: Params) {
           Official match page and scorecard on BCCI
         </a>
       </p>
+      {(() => {
+        const img = getSiteImages();
+        return img.stadium ? (
+          <div className="mt-8">
+            <StadiumImage desktop={img.stadium} mobile={img.stadiumMobile} label="Planned design" className="rounded-[20px]" />
+          </div>
+        ) : null;
+      })()}
+
 
       {(m.result || m.log.length > 0) && (
         <section className="mt-12">

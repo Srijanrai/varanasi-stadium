@@ -47,8 +47,8 @@ export default function HindiMatchesPage() {
           <div className="bg-soft p-6">
             <p className="font-bold text-[1.75rem]">अभी कोई मैच घोषित नहीं</p>
             <p className="mt-2 max-w-[60ch] leading-relaxed text-muted">
-              ख़बरों में रणजी ट्रॉफी के एक मैच और WPL 2027 के मैचों की चर्चा है, लेकिन इस मैदान के लिए कोई भी आधिकारिक रूप से तय
-              नहीं हुआ है। जिस दिन होगा, उसी दिन यहाँ जोड़ देंगे।
+              इस मैदान पर अभी कोई मैच आधिकारिक रूप से तय नहीं है। जिस दिन BCCI या UPCA कोई मैच प्रकाशित करेंगे, उसी दिन
+              यहाँ जोड़ देंगे।
             </p>
           </div>
         ) : (
@@ -58,11 +58,11 @@ export default function HindiMatchesPage() {
                 <p className="font-bold text-[1.75rem]">{m.date ? formatDateRange(m.date, m.endDate, "hi-IN") : "तारीख़ तय नहीं"}</p>
                 <div>
                   <h2 className="text-[1.55rem]">
-                    <Link href={`/stadium/matches/${m.slug}/`} className="hover:underline">
-                      {m.title}
+                    <Link href={`/hi/stadium/matches/${m.slug}/`} className="hover:underline">
+                      {m.titleHi ?? m.title}
                     </Link>
                   </h2>
-                  <p className="text-muted">{m.competition}</p>
+                  <p className="text-muted">{m.competitionHi ?? m.competition}</p>
                   <a href={m.officialSourceUrl} target="_blank" rel="noopener nofollow" className="text-sm underline">
                     आधिकारिक घोषणा
                   </a>

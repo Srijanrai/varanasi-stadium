@@ -149,14 +149,18 @@ export const MatchSchema = z.object({
   slug: z.string(),
   title: z.string(),
   competition: z.string(),
+  /** Hindi title and competition, shown on the Hindi match page. */
+  titleHi: z.string().optional(),
+  competitionHi: z.string().optional(),
   teams: z.array(z.string()).default([]),
   date: z.string().nullable(), // ISO datetime with +05:30 offset
   /** Last day of a multi-day match, YYYY-MM-DD. */
   endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   /** Day-by-day notes during the match, newest facts only from an official scorecard. */
-  log: z.array(z.object({ date: z.string(), text: z.string() })).default([]),
+  log: z.array(z.object({ date: z.string(), text: z.string(), textHi: z.string().optional() })).default([]),
   /** Final result line, once the match is over. */
   result: z.string().optional(),
+  resultHi: z.string().optional(),
   status: z.enum(["announced", "tentative", "completed"]),
   officialSourceUrl: z.string().url(),
   ticketUrl: z.string().url().optional(),

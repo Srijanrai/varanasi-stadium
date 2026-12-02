@@ -28,6 +28,10 @@ const PLAN = [
   { href: "/stadium/matches/", title: "Matches", body: "Only officially announced fixtures", Icon: IconCalendar },
   { href: "/stadium/construction-updates/", title: "Construction", body: "Dated progress notes with sources", Icon: IconCrane },
 ];
+const MORE = [
+  { href: "/stadium/seating-gates-parking/", label: "Seating, gates, parking and facilities" },
+  { href: "/stadium/wpl-2027/", label: "Is WPL 2027 coming to Varanasi?" },
+];
 
 export default function StadiumPage() {
   const stadium = getStadium();
@@ -78,6 +82,13 @@ export default function StadiumPage() {
             </li>
           ))}
         </ul>
+        <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {MORE.map((m) => (
+            <Link key={m.href} href={m.href} className="underline underline-offset-4">
+              {m.label}
+            </Link>
+          ))}
+        </p>
       </section>
 
       <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_1fr]">

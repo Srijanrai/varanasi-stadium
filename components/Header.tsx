@@ -33,8 +33,10 @@ export function Header({ categories }: { categories: NavItem[] }) {
 
   const items = [...STADIUM_LINKS, ...categories];
   const isHindi = pathname.startsWith("/hi/");
-  const englishHref = Object.entries(HINDI_PAIRS).find(([, hi]) => hi === pathname)?.[0] ?? "/";
-  const hindiHref = HINDI_PAIRS[pathname] ?? HINDI_HUB;
+  // Each match page has a Hindi twin at the same slug.
+  const isMatch = /^\/(hi\/)?stadium\/matches\/[^/]+\/$/.test(pathname);
+  const englishHref = isMatch ? pathname.replace(/^\/hi/, "") : (Object.entries(HINDI_PAIRS).find(([, hi]) => hi === pathname)?.[0] ?? "/");
+  const hindiHref = isMatch ? (pathname.startsWith("/hi/") ? pathname : `/hi${pathname}`) : (HINDI_PAIRS[pathname] ?? HINDI_HUB);
 
   return (
     <header className="sticky top-0 z-40 bg-navy text-on-navy shadow-[0_1px_0_rgba(255,255,255,0.06)]">

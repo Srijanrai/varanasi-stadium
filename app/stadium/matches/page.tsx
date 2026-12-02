@@ -45,8 +45,8 @@ export default function MatchesPage() {
         <div className="bg-soft p-6">
           <p className="font-bold text-[1.75rem]">No match announced yet</p>
           <p className="mt-2 max-w-[60ch] text-muted">
-            News reports mention a possible Ranji Trophy game and WPL 2027 matches, but neither has been officially
-            confirmed for this ground. We&apos;ll add it here the day one is.
+            Nothing is officially scheduled at this ground right now. We&apos;ll add a match here the day BCCI or UPCA
+            publishes one.
           </p>
         </div>
       ) : (

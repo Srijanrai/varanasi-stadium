@@ -9,6 +9,7 @@ export type TrackEvent =
   | "share_whatsapp"
   | "planner_used"
   | "affiliate_click"
+  | "poll_answer" // the one-question poll: params { question, answer, page }
   | "discover_click"; // a tap on a "what next" card: params { from, to }
 
 type Params = Record<string, string | number | undefined>;

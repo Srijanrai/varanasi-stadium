@@ -22,6 +22,7 @@ export function Analytics() {
         capture_pageview: "history_change", // also counts in-app page changes
         capture_pageleave: true,
         disable_session_recording: true,
+        disable_surveys: true, // we ask our one question inline (components/QuickPoll.tsx), never as a pop-up
         person_profiles: "identified_only",
       });
     });

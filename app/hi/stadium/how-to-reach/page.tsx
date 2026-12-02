@@ -1,3 +1,5 @@
+import { routePhoto } from "@/lib/data/route-photos";
+import { Photo, PhotoCredit } from "@/components/Photo";
 import Link from "next/link";
 import { getFaqs, getRoutes, getStadium } from "@/lib/data/content";
 import { LANDMARKS, roadKmEstimate } from "@/lib/geo";
@@ -123,7 +125,15 @@ export default function HindiHowToReachPage() {
           <div className="grid gap-3">
             {routes.map((r, i) => (
               <article key={r.id} className="card grid gap-3 p-5 md:grid-cols-[14rem_1fr] md:gap-6">
-                <h3 className="text-[1.15rem]">{r.nameHi ?? r.name} से</h3>
+                <div>
+                  <h3 className="text-[1.15rem]">{r.nameHi ?? r.name} से</h3>
+                  {routePhoto(r.id) && (
+                    <>
+                      <Photo photo={routePhoto(r.id)} aspect="aspect-[16/9]" sizes="(min-width:768px) 224px, 100vw" className="mt-3 rounded-xl" />
+                      <PhotoCredit photo={routePhoto(r.id)} className="mt-1" />
+                    </>
+                  )}
+                </div>
                 <div>
                   <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[0.98rem]">
                     <dt className="text-muted">दूरी</dt>

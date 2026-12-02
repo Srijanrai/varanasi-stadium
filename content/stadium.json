@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-01",
+  "lastChecked": "2026-12-02",
   "progressPercent": 90,
   "progressNote": "Over 90% built and in final works, per reports after the 18 Nov 2026 inspection. BCCI has scheduled the first match here for 3 Dec 2026.",
   "firstMatchNote": "3 Dec 2026: Uttar Pradesh U-19 vs Pondicherry U-19, Cooch Behar Trophy (listed by BCCI)",
@@ -20,6 +20,22 @@
       "source": {
         "label": "Gulf News",
         "url": "https://gulfnews.com/sport/cricket/varanasi-stadium-reportedly-set-to-host-wpl-in-2027-eyes-future-ipl-matches-1.500676250"
+      }
+    },
+    {
+      "label": "Entry gates",
+      "value": "Six, main entry on the Ring Road side",
+      "source": {
+        "label": "MyKhel",
+        "url": "https://www.mykhel.com/cricket/varanasi-cricket-stadium-features-9-pitches-32-corporate-boxes-and-25-minute-drainage-system-459639.html"
+      }
+    },
+    {
+      "label": "Parking",
+      "value": "About 1,500 vehicles",
+      "source": {
+        "label": "MyKhel",
+        "url": "https://www.mykhel.com/cricket/varanasi-cricket-stadium-features-9-pitches-32-corporate-boxes-and-25-minute-drainage-system-459639.html"
       }
     },
     {
@@ -104,6 +120,21 @@
         {
           "label": "Khel Now",
           "url": "https://khelnow.com/cricket/first-look-varanasi-cricket-stadium-202609"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "title": "WPL 2027 will not be in Varanasi",
+      "body": "BCCI's schedule for the 2027 Women's Premier League puts all 22 matches in Vadodara and Mumbai (14 January to 7 February). Varanasi had been discussed as a possible venue in September but is not on the list.",
+      "sources": [
+        {
+          "label": "Telangana Today (PTI)",
+          "url": "https://telanganatoday.com/bcci-announces-wpl-2027-schedule-vadodara-and-mumbai-to-host-22-matches"
+        },
+        {
+          "label": "Business Standard",
+          "url": "https://www.business-standard.com/amp/cricket/news/wpl-2027-full-schedule-live-match-time-ist-venues-format-streaming-126110500523_1.html"
         }
       ]
     }
