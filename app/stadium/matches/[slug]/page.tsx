@@ -1,3 +1,4 @@
+import { MatchEntryBadge } from "@/components/MatchEntry";
 import { StadiumImage } from "@/components/StadiumImage";
 import { getSiteImages } from "@/lib/data/content";
 import Link from "next/link";
@@ -49,6 +50,7 @@ export default async function MatchPage({ params }: Params) {
   const days = m.endDate && m.date ? Math.round((Date.parse(m.endDate) - Date.parse(m.date.slice(0, 10))) / 864e5) + 1 : 1;
   const routes = getRoutes().map((r) => ({ id: r.id, name: r.name, km: r.roadKm ?? roadKmEstimate(r.geo, LANDMARKS.stadium.geo), measured: r.roadKm !== null }));
   const onSale = stadium.ticketStatus === "on-sale";
+  const closed = m.entry === "closed-door";
 
   const faqs = [
     {
@@ -62,7 +64,9 @@ export default async function MatchPage({ params }: Params) {
       q: "Are tickets needed? Can the public watch?",
       a: onSale
         ? `Tickets are on sale at ${stadium.ticketSeller!.name}. Buy only from the official link on our tickets page.`
-        : "No ticket sale and no public-entry arrangement has been announced for this match. Don't pay anyone for a ticket or a pass. We'll update this page if BCCI or UPCA announce anything.",
+        : closed
+          ? "No. This match is reported to be closed-door: UPCA's CEO is quoted as saying outsiders will not be allowed in, because machinery and materials are still on the premises. There are no tickets or passes, so don't pay anyone for one."
+          : "No ticket sale and no public-entry arrangement has been announced for this match. Don't pay anyone for a ticket or a pass. We'll update this page if BCCI or UPCA announce anything.",
     },
     { q: "Where can I follow the score?", a: "On BCCI's match centre, which has the official scorecard for this match. The link is on this page." },
   ];
@@ -82,6 +86,11 @@ export default async function MatchPage({ params }: Params) {
         lead={`${m.competition}. ${played ? "Played" : "Scheduled"} at the Varanasi International Cricket Stadium, Ganjari${first ? ": the first match BCCI has listed at the new ground" : ""}.`}
       />
 
+      {!played && (
+        <p className="mb-5">
+          <MatchEntryBadge match={m} className="!text-[0.9rem]" />
+        </p>
+      )}
       <QuickAnswers
         title="Match details"
         checked={stadium.lastChecked}
@@ -90,7 +99,7 @@ export default async function MatchPage({ params }: Params) {
           ...(time ? [`Start of play: ${time} IST each day`] : []),
           `Competition: ${m.competition}`,
           "Venue: Varanasi International Cricket Stadium, Ganjari, near Rajatalab",
-          onSale ? `Tickets: on sale at ${stadium.ticketSeller!.name}` : "Tickets and entry: nothing announced",
+          onSale ? `Tickets: on sale at ${stadium.ticketSeller!.name}` : closed ? "Public entry: none, the match is reported to be closed-door" : "Tickets and entry: nothing announced",
           ...(m.result ? [`Result: ${m.result}`] : []),
         ]}
       />
@@ -143,6 +152,28 @@ export default async function MatchPage({ params }: Params) {
               <p>
                 Tickets are on sale. Buy only through the official link on our <Link href="/stadium/tickets/">tickets page</Link>.
               </p>
+            ) : closed ? (
+              <>
+                <p>
+                  <strong>No.</strong> The match is reported to be closed-door. UPCA&apos;s CEO Ankit Chatterjee is quoted as saying
+                  outsiders will not be able to watch and that even the media will not be let in, because large machines and
+                  materials are still on the stadium premises. He said fans will have to wait a little longer.
+                </p>
+                <p>
+                  So please don&apos;t travel to Ganjari for this match: you would be turned away at the gate.{" "}
+                  <strong>There are no tickets or passes, so don&apos;t pay anyone for one.</strong> You can follow the score on
+                  BCCI&apos;s match centre, linked above.
+                </p>
+                {m.entrySource && (
+                  <p className="text-sm text-muted">
+                    Source:{" "}
+                    <a href={m.entrySource.url} target="_blank" rel="noopener nofollow">
+                      {m.entrySource.label}
+                    </a>
+                    . This is a news report, not an official UPCA notice.
+                  </p>
+                )}
+              </>
             ) : (
               <>
                 <p>

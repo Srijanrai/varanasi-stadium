@@ -162,6 +162,9 @@ export const MatchSchema = z.object({
   result: z.string().optional(),
   resultHi: z.string().optional(),
   status: z.enum(["announced", "tentative", "completed"]),
+  /** Whether the public can attend. "closed-door" and "open" need entrySource. */
+  entry: z.enum(["open", "tickets", "closed-door", "not-announced"]).default("not-announced"),
+  entrySource: z.object({ label: z.string(), url: z.string().url() }).optional(),
   officialSourceUrl: z.string().url(),
   ticketUrl: z.string().url().optional(),
 });

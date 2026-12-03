@@ -1,3 +1,4 @@
+import { MatchEntryBadge } from "@/components/MatchEntry";
 import Link from "next/link";
 import { getFaqs, getMatches, getStadium } from "@/lib/data/content";
 import { pageMeta } from "@/lib/seo/meta";
@@ -63,6 +64,9 @@ export default function HindiMatchesPage() {
                     </Link>
                   </h2>
                   <p className="text-muted">{m.competitionHi ?? m.competition}</p>
+                  <p className="my-1.5">
+                    <MatchEntryBadge match={m} lang="hi" />
+                  </p>
                   <a href={m.officialSourceUrl} target="_blank" rel="noopener nofollow" className="text-sm underline">
                     आधिकारिक घोषणा
                   </a>

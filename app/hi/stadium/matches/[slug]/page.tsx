@@ -1,3 +1,4 @@
+import { MatchEntryBadge } from "@/components/MatchEntry";
 import { StadiumImage } from "@/components/StadiumImage";
 import { getSiteImages } from "@/lib/data/content";
 import Link from "next/link";
@@ -55,6 +56,7 @@ export default async function HindiMatchPage({ params }: Params) {
   const days = m.endDate && m.date ? Math.round((Date.parse(m.endDate) - Date.parse(m.date.slice(0, 10))) / 864e5) + 1 : 1;
   const routes = getRoutes().map((r) => ({ id: r.id, name: r.nameHi ?? r.name, km: r.roadKm ?? roadKmEstimate(r.geo, LANDMARKS.stadium.geo), measured: r.roadKm !== null }));
   const onSale = stadium.ticketStatus === "on-sale";
+  const closed = m.entry === "closed-door";
   const result = m.resultHi ?? m.result;
 
   const faqs = [
@@ -69,7 +71,9 @@ export default async function HindiMatchPage({ params }: Params) {
       q: "क्या टिकट लगेगा? क्या आम लोग मैच देख सकते हैं?",
       a: onSale
         ? `टिकट ${stadium.ticketSeller!.name} पर बिक रहे हैं। सिर्फ़ हमारे टिकट पेज पर दिए आधिकारिक लिंक से ही ख़रीदें।`
-        : "इस मैच के लिए टिकट बिक्री या आम लोगों की एंट्री की कोई घोषणा नहीं हुई है। टिकट या पास के नाम पर किसी को पैसे न दें। BCCI या UPCA कुछ घोषित करेंगे तो हम यह पेज अपडेट कर देंगे।",
+        : closed
+          ? "नहीं। ख़बरों के मुताबिक़ यह मैच बंद दरवाज़ों में हो रहा है: UPCA के CEO के हवाले से कहा गया है कि बाहरी लोगों को अंदर नहीं आने दिया जाएगा, क्योंकि परिसर में अभी मशीनें और सामान रखा है। कोई टिकट या पास नहीं है, इसलिए किसी को पैसे न दें।"
+          : "इस मैच के लिए टिकट बिक्री या आम लोगों की एंट्री की कोई घोषणा नहीं हुई है। टिकट या पास के नाम पर किसी को पैसे न दें। BCCI या UPCA कुछ घोषित करेंगे तो हम यह पेज अपडेट कर देंगे।",
     },
     { q: "स्कोर कहाँ देखें?", a: "BCCI के मैच सेंटर पर, जहाँ इस मैच का आधिकारिक स्कोरकार्ड है। लिंक इसी पेज पर है।" },
   ];
@@ -90,6 +94,11 @@ export default async function HindiMatchPage({ params }: Params) {
           lead={`${competition}। वाराणसी अंतरराष्ट्रीय क्रिकेट स्टेडियम, गंजारी में ${played ? "खेला गया" : "तय"}${first ? ": नए मैदान पर BCCI का दर्ज किया पहला मैच" : ""}।`}
         />
 
+        {!played && (
+          <p className="mb-5">
+            <MatchEntryBadge match={m} lang="hi" className="!text-[0.9rem]" />
+          </p>
+        )}
         <QuickAnswers
           title="मैच की जानकारी"
           checked={stadium.lastChecked}
@@ -98,7 +107,7 @@ export default async function HindiMatchPage({ params }: Params) {
             ...(time ? [`खेल शुरू: हर दिन ${time}`] : []),
             `प्रतियोगिता: ${competition}`,
             "जगह: वाराणसी अंतरराष्ट्रीय क्रिकेट स्टेडियम, गंजारी, राजातालाब के पास",
-            onSale ? `टिकट: ${stadium.ticketSeller!.name} पर बिक्री जारी` : "टिकट और एंट्री: कोई घोषणा नहीं",
+            onSale ? `टिकट: ${stadium.ticketSeller!.name} पर बिक्री जारी` : closed ? "दर्शकों की एंट्री: नहीं, ख़बरों के मुताबिक़ मैच बंद दरवाज़ों में है" : "टिकट और एंट्री: कोई घोषणा नहीं",
             ...(result ? [`नतीजा: ${result}`] : []),
           ]}
         />
@@ -151,6 +160,27 @@ export default async function HindiMatchPage({ params }: Params) {
                 <p>
                   टिकट बिक रहे हैं। सिर्फ़ हमारे <Link href="/hi/stadium/tickets/">टिकट पेज</Link> पर दिए आधिकारिक लिंक से ही ख़रीदें।
                 </p>
+              ) : closed ? (
+                <>
+                  <p>
+                    <strong>नहीं।</strong> ख़बरों के मुताबिक़ यह मैच बंद दरवाज़ों में हो रहा है। UPCA के CEO अंकित चटर्जी के हवाले से कहा गया है
+                    कि बाहरी लोग मैच नहीं देख पाएँगे और मीडिया को भी अंदर जाने की अनुमति नहीं होगी, क्योंकि स्टेडियम परिसर में अभी बड़ी
+                    मशीनें और सामान रखा है। उन्होंने कहा कि दर्शकों को थोड़ा इंतज़ार करना होगा।
+                  </p>
+                  <p>
+                    इसलिए इस मैच के लिए गंजारी न जाएँ: गेट से लौटा दिया जाएगा।{" "}
+                    <strong>कोई टिकट या पास नहीं है, इसलिए किसी को पैसे न दें।</strong> स्कोर ऊपर दिए BCCI मैच सेंटर के लिंक पर देख सकते हैं।
+                  </p>
+                  {m.entrySource && (
+                    <p className="text-sm text-muted">
+                      स्रोत:{" "}
+                      <a href={m.entrySource.url} target="_blank" rel="noopener nofollow">
+                        {m.entrySource.label}
+                      </a>
+                      । यह एक ख़बर है, UPCA की आधिकारिक सूचना नहीं।
+                    </p>
+                  )}
+                </>
               ) : (
                 <>
                   <p>

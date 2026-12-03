@@ -41,7 +41,7 @@ export default function HindiTicketsPage() {
           <p className="mt-2 leading-relaxed">
             {onSale
               ? "सिर्फ़ नीचे दिए आधिकारिक लिंक से ख़रीदें।"
-              : "BCCI ने यहाँ का पहला मैच (3 दिसंबर, अंडर-19 कूच बिहार ट्रॉफी) तय किया है, लेकिन उसके लिए किसी टिकट बिक्री का ऐलान नहीं हुआ है।"}
+              : "ख़बरों के मुताबिक़ यहाँ का पहला मैच (3–6 दिसंबर, अंडर-19 कूच बिहार ट्रॉफी) बंद दरवाज़ों में हो रहा है, दर्शकों की एंट्री नहीं है। इसके लिए कोई टिकट या पास नहीं है।"}
           </p>
           {onSale && (
             <a href={s.ticketSeller!.url} target="_blank" rel="noopener nofollow" className="mt-4 btn btn-primary">
