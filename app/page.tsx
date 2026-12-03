@@ -1,3 +1,4 @@
+import { TodayInVaranasi } from "@/components/TodayInVaranasi";
 import Link from "next/link";
 import { getMatches, getNextMatch, getPosts, getSiteImages, getStadium } from "@/lib/data/content";
 import { getListing, getListings, getLiveCategories } from "@/lib/data/listings";
@@ -125,6 +126,19 @@ export default function HomePage() {
             ...(getPosts("festivals").length ? [{ href: "/festivals/", label: "Festivals", long: "Festivals", tagline: "Dates & what to expect", Icon: IconCalendar, key: "festivals" }] : []),
             ...(guides.length ? [{ href: "/guides/", label: "Guides", long: "Guides", tagline: "Aarti, boats & tips", Icon: IconCompass, key: "guides" }] : []),
           ]}
+        />
+      </Container>
+
+      <Container className="mt-10">
+        <TodayInVaranasi
+          buildDate={new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" })}
+          matches={getMatches()
+            .filter((m) => m.date && m.status !== "tentative")
+            .map((m) => ({ title: m.title, href: `/stadium/matches/${m.slug}/`, start: m.date!.slice(0, 10), end: m.endDate ?? m.date!.slice(0, 10), entry: m.entry }))}
+          festivals={getPosts("festivals")
+            .filter((p) => p.event)
+            .map((p) => ({ name: p.event!.name.replace(/ in Varanasi$/, ""), href: `/festivals/${p.slug}/`, start: p.event!.startDate, end: p.event!.endDate ?? p.event!.startDate }))}
+          aartiHref={getPosts("guides").some((p) => p.slug === "ganga-aarti-varanasi-timings") ? "/guides/ganga-aarti-varanasi-timings/" : null}
         />
       </Container>
 
