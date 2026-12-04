@@ -26,7 +26,7 @@
   "ownerConsent": false,
   "featured": false,
   "createdAt": "2026-10-25",
-  "updatedAt": "2026-11-16",
+  "updatedAt": "2026-12-04",
   "type": "transport",
   "id": "tr-banaras",
   "slug": "banaras-station",
@@ -55,6 +55,18 @@
     {
       "label": "PIB – Amrit Bharat stations (8 Dec 2023)",
       "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1983976"
+    },
+    {
+      "label": "Ayodhya Varanasi Tourism – Banaras station to Kashi Vishwanath",
+      "url": "https://ayodhyavaranasitourism.com/banaras-to-kashi-vishwanath-temple-distance-with-route-complete-travel-guide/"
+    },
+    {
+      "label": "Kashi Marg – Varanasi railway stations compared",
+      "url": "https://kashimarg.com/guides/varanasi-railway-stations"
+    },
+    {
+      "label": "Banaras Tourism – BHU distance from the railway stations",
+      "url": "https://www.banarastourism.in/blog/vt-bhu-distance-from-railway-station/"
     }
   ],
   "faqs": [
@@ -69,7 +81,57 @@
     {
       "q": "How far is Banaras station from the cricket stadium?",
       "a": "About 12 km in a straight line, so roughly 13–15 km by road, a little less than from Cantt. We haven't driven it yet. Take a cab or auto from the station forecourt and ask for the Ring Road towards Rajatalab."
+    },
+    {
+      "q": "How far is Kashi Vishwanath Temple from Banaras (Manduadih) station?",
+      "a": "About 4–7 km by road, depending on the route; guides give different figures. Take an auto or cab to Godowlia crossing and walk from there, because vehicles can't enter the lanes around the temple."
+    },
+    {
+      "q": "How far is Assi Ghat from Banaras station?",
+      "a": "About 5–6 km by road. Ask to be dropped at Assi crossing and walk down to the ghat."
+    },
+    {
+      "q": "How far is BHU from Banaras station?",
+      "a": "About 5–6 km by road. Banaras station is closer to BHU and Lanka than Varanasi Junction (Cantt) is."
     }
   ],
-  "seoTitle": "Banaras railway station (Manduadih) – distance to stadium"
+  "seoTitle": "Banaras station (Manduadih): distance to ghats, temple & stadium",
+  "fromHere": [
+    {
+      "to": "Kashi Vishwanath Temple",
+      "km": "About 4–7 km",
+      "how": "Auto or cab to Godowlia crossing, then on foot. Vehicles can't enter the lanes around the temple.",
+      "href": "/temples/kashi-vishwanath/"
+    },
+    {
+      "to": "Dashashwamedh Ghat (evening Ganga aarti)",
+      "km": "About 4–7 km",
+      "how": "Same drop as the temple: Godowlia crossing, then walk about 500 m to the ghat.",
+      "href": "/ghats/dashashwamedh-ghat/"
+    },
+    {
+      "to": "Assi Ghat",
+      "km": "About 5–6 km",
+      "how": "Auto or cab to Assi crossing, then walk down to the ghat.",
+      "href": "/ghats/assi-ghat/"
+    },
+    {
+      "to": "BHU / Lanka",
+      "km": "About 5–6 km",
+      "how": "Auto or cab. This station is the closer of the two for BHU and Lanka."
+    },
+    {
+      "to": "Varanasi Junction (Cantt)",
+      "km": "About 3 km",
+      "how": "Auto or cab. It is a different station, so check which one your train uses.",
+      "href": "/transport/varanasi-cantt-station/"
+    },
+    {
+      "to": "Cricket stadium at Ganjari",
+      "km": "About 13–15 km",
+      "how": "Cab or auto via the Ring Road towards Rajatalab. We haven't driven this route yet.",
+      "href": "/stadium/how-to-reach/"
+    }
+  ],
+  "fromHereNote": "Road distances are approximate ranges taken from travel guides and maps, which don't always agree; we haven't driven every route ourselves yet. We don't list fares until we've checked them, so agree the fare before you set off, or use an app taxi."
 }

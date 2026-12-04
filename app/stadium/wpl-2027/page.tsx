@@ -16,6 +16,7 @@ export const metadata = pageMeta({
   description:
     "Will WPL 2027 be played at the Varanasi cricket stadium? No. BCCI's schedule puts all 22 matches in Vadodara and Mumbai. What was reported, what was announced, and what's next for Varanasi.",
   path: PATH,
+  hindiPath: "/hi/stadium/wpl-2027/",
 });
 
 const SOURCES = {

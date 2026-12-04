@@ -28,7 +28,7 @@
   "ownerConsent": false,
   "featured": false,
   "createdAt": "2026-10-25",
-  "updatedAt": "2026-10-25",
+  "updatedAt": "2026-12-04",
   "type": "transport",
   "id": "tr-airport",
   "slug": "varanasi-airport",
@@ -57,6 +57,71 @@
     {
       "label": "Varanasi district – How to reach",
       "url": "https://varanasi.nic.in/how-to-reach/"
+    },
+    {
+      "label": "Varanasi on Wheels – airport to Kashi Vishwanath route",
+      "url": "https://varanasionwheels.com/routes/varanasi-airport-to-kashi-vishwanath/"
+    },
+    {
+      "label": "HappyFares – Varanasi airport guide",
+      "url": "https://www.happyfares.in/blog/varanasi-airport-vns-guide-2026/"
+    },
+    {
+      "label": "World View Travel – Assi Ghat distances",
+      "url": "https://worldviewtravelvns.com/assi-ghat-distance-how-to-reach/"
     }
-  ]
+  ],
+  "fromHere": [
+    {
+      "to": "Kashi Vishwanath Temple",
+      "km": "About 25–27 km",
+      "how": "Cab or app taxi to Godowlia crossing, then on foot. Usually 40 minutes to an hour, longer in the evening.",
+      "href": "/temples/kashi-vishwanath/"
+    },
+    {
+      "to": "Dashashwamedh Ghat (evening Ganga aarti)",
+      "km": "About 25–26 km",
+      "how": "Cab or app taxi to Godowlia crossing, then walk about 500 m. Allow 45 minutes to over an hour.",
+      "href": "/ghats/dashashwamedh-ghat/"
+    },
+    {
+      "to": "Assi Ghat",
+      "km": "About 23–29 km",
+      "how": "Cab or app taxi to Assi crossing. Sources differ on the distance, so allow about an hour.",
+      "href": "/ghats/assi-ghat/"
+    },
+    {
+      "to": "BHU / Lanka",
+      "km": "About 21–29 km",
+      "how": "Cab or app taxi. Sources differ on the distance; allow about an hour."
+    },
+    {
+      "to": "Varanasi Junction (Cantt)",
+      "km": "About 22 km",
+      "how": "Cab or app taxi. Allow 45 minutes to an hour.",
+      "href": "/transport/varanasi-cantt-station/"
+    },
+    {
+      "to": "Cricket stadium at Ganjari",
+      "km": "About 20–25 km",
+      "how": "Cab or app taxi via the Ring Road. You don't need to go through the city.",
+      "href": "/stadium/how-to-reach/"
+    }
+  ],
+  "fromHereNote": "Road distances are approximate ranges taken from travel guides and maps, which don't always agree; we haven't driven every route ourselves yet. We don't list fares until we've checked them, so agree the fare before you set off, or use an app taxi.",
+  "faqs": [
+    {
+      "q": "How far is Kashi Vishwanath Temple from Varanasi airport?",
+      "a": "About 25–27 km by road, usually 40 minutes to an hour by cab. You'll be dropped at Godowlia crossing and walk from there, because vehicles can't enter the lanes around the temple."
+    },
+    {
+      "q": "How far is Dashashwamedh Ghat from Varanasi airport?",
+      "a": "About 25–26 km by road. Allow 45 minutes to over an hour, and more before the evening Ganga aarti, when the old city is crowded."
+    },
+    {
+      "q": "How far is Assi Ghat from Varanasi airport?",
+      "a": "Guides give anything from about 23 to 29 km by road. Allow about an hour by cab."
+    }
+  ],
+  "seoTitle": "Varanasi airport (Babatpur): distance to ghats, temple & stadium"
 }

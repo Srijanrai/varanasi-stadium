@@ -84,6 +84,14 @@ export default function HindiStadiumPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <Link href="/hi/stadium/seating-gates-parking/" className="underline underline-offset-4">
+              सीटें, गेट, पार्किंग और सुविधाएँ
+            </Link>
+            <Link href="/hi/stadium/wpl-2027/" className="underline underline-offset-4">
+              क्या WPL 2027 वाराणसी में होगा?
+            </Link>
+          </p>
         </section>
 
         <section className="mt-12 max-w-3xl">

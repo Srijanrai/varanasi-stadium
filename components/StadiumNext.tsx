@@ -33,7 +33,7 @@ export function StadiumNext({ current, lang = "en" }: { current: StadiumPage; la
       : [{ key: "matches" as const, href: `${s}/matches/`, title: hi ? "मैच कब है" : "Match schedule", body: hi ? "सिर्फ़ आधिकारिक रूप से घोषित मैच" : "Only officially announced fixtures", Icon: IconCalendar }]),
     { key: "tickets", href: `${s}/tickets/`, title: hi ? "टिकट" : "Tickets", body: hi ? "बिक्री की स्थिति और धोखे से बचाव" : "Sale status and how to avoid scams", Icon: IconTicket },
     { key: "how-to-reach", href: `${s}/how-to-reach/`, title: hi ? "स्टेडियम कैसे पहुँचें" : "How to reach", body: hi ? "रास्ते, दूरी और निकलने का समय" : "Routes, distances and when to leave", Icon: IconRoute },
-    { key: "facilities", href: "/stadium/seating-gates-parking/", title: hi ? "सीटें, गेट और पार्किंग" : "Seating, gates & parking", body: hi ? "क्या पता है, क्या अभी घोषित नहीं" : "What's known and what isn't announced", Icon: IconPin, english: hi },
+    { key: "facilities", href: `${s}/seating-gates-parking/`, title: hi ? "सीटें, गेट और पार्किंग" : "Seating, gates & parking", body: hi ? "क्या पता है, क्या अभी घोषित नहीं" : "What's known and what isn't announced", Icon: IconPin },
     { key: "stadium", href: `${s}/`, title: hi ? "स्टेडियम की स्थिति" : "Stadium status", body: hi ? "निर्माण, पहला मैच, सीटें" : "Construction, first match, seating", Icon: IconStadium },
     { key: "updates", href: "/stadium/construction-updates/", title: hi ? "ताज़ा अपडेट" : "Latest updates", body: hi ? "तारीख़ और स्रोत के साथ" : "Dated, each with its source", Icon: IconCrane, english: hi },
   ];

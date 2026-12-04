@@ -16,6 +16,7 @@ export const metadata = pageMeta({
   description:
     "Varanasi (Ganjari) cricket stadium: about 30,000 seats, six entry gates, parking for about 1,500 vehicles, 32 corporate boxes and what is still not announced, with sources.",
   path: PATH,
+  hindiPath: "/hi/stadium/seating-gates-parking/",
 });
 
 const MYKHEL = { label: "MyKhel, 20 Nov 2026", url: "https://www.mykhel.com/cricket/varanasi-cricket-stadium-features-9-pitches-32-corporate-boxes-and-25-minute-drainage-system-459639.html" };
