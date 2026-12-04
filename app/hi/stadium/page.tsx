@@ -44,7 +44,7 @@ export default function HindiStadiumPage() {
   return (
     <div lang="hi">
       <Container>
-        <Breadcrumbs items={[{ name: "होम", path: "/" }, { name: "स्टेडियम", path: "/hi/stadium/" }]} />
+        <Breadcrumbs items={[{ name: "होम", path: "/hi/" }, { name: "स्टेडियम", path: "/hi/stadium/" }]} />
 
         <div className="mt-4">
           <StadiumImage desktop={images.stadium ?? images.hero} mobile={images.stadiumMobile} label="प्रस्तावित डिज़ाइन" priority className="rounded-[20px]">

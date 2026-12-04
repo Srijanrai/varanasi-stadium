@@ -83,7 +83,7 @@ export default async function HindiMatchPage({ params }: Params) {
       <Container>
         <Breadcrumbs
           items={[
-            { name: "होम", path: "/" },
+            { name: "होम", path: "/hi/" },
             { name: "स्टेडियम", path: "/hi/stadium/" },
             { name: "मैच", path: "/hi/stadium/matches/" },
             { name: title, path },

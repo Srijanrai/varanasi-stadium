@@ -15,7 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl(hi), lastModified: stadiumDate, priority: hiPriority, alternates: { languages: { "en-IN": absoluteUrl(en) } } },
   ];
   const entries: MetadataRoute.Sitemap = [
-    { url: absoluteUrl("/"), lastModified: stadiumDate, changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/"), lastModified: stadiumDate, changeFrequency: "weekly", priority: 1, alternates: { languages: { "hi-IN": absoluteUrl("/hi/") } } },
+    { url: absoluteUrl("/hi/"), lastModified: stadiumDate, priority: 0.8, alternates: { languages: { "en-IN": absoluteUrl("/") } } },
     {
       url: absoluteUrl("/stadium/"),
       lastModified: stadiumDate,

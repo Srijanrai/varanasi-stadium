@@ -103,6 +103,9 @@ export const GhatSchema = Base.extend({
 export const TransportSchema = Base.extend({
   type: z.literal("transport"),
   mode: z.enum(["cab-stand", "auto-stand", "e-rickshaw", "ropeway", "railway", "airport", "bus"]),
+  /** "From here to…" table for stations and the airport. Distances are road distances from named sources, not computed. */
+  fromHere: z.array(z.object({ to: z.string(), km: z.string(), how: z.string(), href: z.string().optional() })).default([]),
+  fromHereNote: z.string().optional(),
   operatingHours: z.string().optional(),
   fareInfo: z.string().optional(),
 });

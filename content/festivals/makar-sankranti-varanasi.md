@@ -9,6 +9,7 @@ tags: [festivals, ghats, kashi-vishwanath, winter]
 place: ghats/dashashwamedh-ghat
 event:
   name: "Makar Sankranti 2027 in Varanasi"
+  nameHi: "मकर संक्रांति 2027"
   startDate: "2027-01-15"
   dateNote: "Drik Panchang (Varanasi): the Sun enters Makara at 9:14 pm on 14 Jan, after sunset, so the festival and the holy dip fall on the 15th."
 sources:

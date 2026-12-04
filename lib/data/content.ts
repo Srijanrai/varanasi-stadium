@@ -39,7 +39,7 @@ export const StadiumSchema = z.object({
   ticketSeller: z.object({ name: z.string(), url: z.string().url() }).nullable(),
   facts: z.array(z.object({ label: z.string(), value: z.string(), source: SourceSchema.optional() })),
   updates: z.array(
-    z.object({ date: z.string(), title: z.string(), body: z.string(), sources: z.array(SourceSchema).default([]) }),
+    z.object({ date: z.string(), title: z.string(), titleHi: z.string().optional(), body: z.string(), sources: z.array(SourceSchema).default([]) }),
   ),
 });
 export type Stadium = z.infer<typeof StadiumSchema>;
@@ -111,6 +111,7 @@ const PostFrontmatter = z.object({
   event: z
     .object({
       name: z.string(),
+      nameHi: z.string().optional(),
       startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
       endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
       /** Shown under the date, e.g. which calendar it comes from or why some calendars differ. */

@@ -43,7 +43,7 @@ export default function HindiKashiVishwanathPage() {
       <Container>
         <Breadcrumbs
           items={[
-            { name: "होम", path: "/" },
+            { name: "होम", path: "/hi/" },
             { name: "काशी विश्वनाथ मंदिर", path: HI_PATH },
           ]}
         />

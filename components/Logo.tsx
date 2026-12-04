@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 /** Temple-shikhara mark in gold + "VARANASI / Stadium Guide" wordmark. */
-export function Logo({ tagline = true }: { tagline?: boolean }) {
+export function Logo({ tagline = true, href = "/" }: { tagline?: boolean; href?: string }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5 text-white" aria-label="Varanasi Stadium Guide, home">
+    <Link href={href} className="flex items-center gap-2.5 text-white" aria-label="Varanasi Stadium Guide, home">
       <svg viewBox="0 0 40 40" className="h-10 w-10 shrink-0 text-gold sm:h-11 sm:w-11" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden>
         <path d="M20 3v3M20 6c-2 4-5 7-5 12h10c0-5-3-8-5-12Z" />
         <path d="M11 37V24c0-3 2-5 4-6h10c2 1 4 3 4 6v13" />

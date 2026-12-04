@@ -45,7 +45,7 @@ export default function HindiHowToReachPage() {
       <Container>
         <Breadcrumbs
           items={[
-            { name: "होम", path: "/" },
+            { name: "होम", path: "/hi/" },
             { name: "स्टेडियम", path: "/hi/stadium/" },
             { name: "कैसे पहुँचें", path: "/hi/stadium/how-to-reach/" },
           ]}

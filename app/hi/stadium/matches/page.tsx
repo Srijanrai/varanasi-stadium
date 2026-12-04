@@ -30,7 +30,7 @@ export default function HindiMatchesPage() {
       <Container>
         <Breadcrumbs
           items={[
-            { name: "होम", path: "/" },
+            { name: "होम", path: "/hi/" },
             { name: "स्टेडियम", path: "/hi/stadium/" },
             { name: "मैच", path: "/hi/stadium/matches/" },
           ]}

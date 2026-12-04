@@ -26,7 +26,7 @@
   "ownerConsent": false,
   "featured": false,
   "createdAt": "2026-10-25",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-04",
   "type": "transport",
   "id": "tr-cantt",
   "slug": "varanasi-cantt-station",
@@ -40,7 +40,7 @@
     "lng": 82.98639
   },
   "mode": "railway",
-  "summary": "Varanasi's main railway station (code BSB), roughly 15–18 km by road from the stadium at Ganjari. Getting to the stadium, the ghats and the ropeway.",
+  "summary": "Varanasi Junction (Cantt, code BSB): about 5 km from Kashi Vishwanath, 6 km from Dashashwamedh Ghat and 15–18 km from the stadium. How to get to each.",
   "description": "Varanasi Junction, which everyone in the city simply calls Cantt, is the main railway station and the place most visitors first arrive. Its code is BSB, and it has direct trains to Delhi, Mumbai, Chennai and Howrah, among many others. The station was renamed from Banaras Cantt to Varanasi Junction in 1956, and it's on the Indian Railways list for redevelopment under the Amrit Bharat station scheme.\n\nFor match visitors, Cantt is the natural starting point. The stadium at Ganjari is roughly 15 to 18 km away by road, which usually means 40 minutes to an hour on a normal day; allow much longer on a match day. Take a cab, an app taxi or an auto from outside the main exit and head out towards the Ring Road and Rajatalab. Agree the fare before you set off.\n\nGoing the other way, into the old city and the ghats, the Kashi ropeway being built from Cantt to Godowlia will eventually make the trip much quicker. Until it opens, an auto or e-rickshaw to Godowlia is the usual option.\n\nCantt is also where many budget hotels and the main bus stand are, so it's a practical base if the cricket is the main reason for your trip.",
   "operatingHours": "Open round the clock",
   "sources": [
@@ -55,13 +55,41 @@
     {
       "label": "NE Railway – Banaras (Manduadih) station note",
       "url": "https://ner.indianrailways.gov.in/uploads/files/1603885223956-Manduadih.pdf"
+    },
+    {
+      "label": "Trawell – Dashashwamedh Ghat, distance from Varanasi Junction",
+      "url": "https://trawell.in/uttar-pradesh/varanasi/dasashwamedh-ghat"
+    },
+    {
+      "label": "World View Travel – Assi Ghat distances",
+      "url": "https://worldviewtravelvns.com/assi-ghat-distance-how-to-reach/"
     }
   ],
-  "seoTitle": "Varanasi Cantt railway station – distance to stadium, cabs",
+  "seoTitle": "Varanasi Cantt station: distance to ghats, temple & stadium",
   "faqs": [
     {
       "q": "How far is the cricket stadium from Varanasi Cantt station?",
       "a": "Roughly 15–18 km by road, which usually means 40 minutes to an hour on a normal day. Allow much longer on a match day. Cabs, app taxis and autos all leave from outside the main exit; ask for the Ring Road and Rajatalab, and agree the fare before you set off."
+    },
+    {
+      "q": "How far is Kashi Vishwanath Temple from Varanasi Cantt station?",
+      "a": "About 5 km by road. Take an auto or cab to Godowlia crossing, which usually takes 20–30 minutes, and walk from there, because vehicles can't enter the lanes around the temple."
+    },
+    {
+      "q": "How far is Dashashwamedh Ghat from Varanasi Cantt station?",
+      "a": "About 6 km by road. Autos and cabs drop you at Godowlia crossing, and the ghat is about 500 m on foot from there. Leave extra time before the evening Ganga aarti, when the crowd slows everything down."
+    },
+    {
+      "q": "How far is Assi Ghat from Varanasi Cantt station?",
+      "a": "About 6–8 km by road, depending on the route. Ask to be dropped at Assi crossing and walk down to the ghat."
+    },
+    {
+      "q": "How far is Sarnath from Varanasi Cantt station?",
+      "a": "About 9–10 km by road, north-east of the station. An auto or cab is the usual way to go."
+    },
+    {
+      "q": "How far is Varanasi airport from Cantt station?",
+      "a": "About 22 km by road. Allow 45 minutes to an hour by cab or app taxi, and longer at busy times."
     },
     {
       "q": "Is Banaras Cantt another name for Varanasi Junction?",
@@ -71,5 +99,49 @@
       "q": "What is the railway enquiry number for Varanasi Cantt?",
       "a": "Dial 139, the national railway enquiry number. The Varanasi district website still lists 135. The station is open round the clock."
     }
-  ]
+  ],
+  "fromHere": [
+    {
+      "to": "Kashi Vishwanath Temple",
+      "km": "About 5 km",
+      "how": "Auto or cab to Godowlia crossing, then on foot. Vehicles can't enter the lanes around the temple. Usually 20–30 minutes to Godowlia.",
+      "href": "/temples/kashi-vishwanath/"
+    },
+    {
+      "to": "Dashashwamedh Ghat (evening Ganga aarti)",
+      "km": "About 6 km",
+      "how": "Auto or cab to Godowlia crossing, then walk about 500 m to the ghat. Much slower in the evening crowd.",
+      "href": "/ghats/dashashwamedh-ghat/"
+    },
+    {
+      "to": "Assi Ghat",
+      "km": "About 6–8 km",
+      "how": "Auto or cab to Assi crossing, then walk down to the ghat.",
+      "href": "/ghats/assi-ghat/"
+    },
+    {
+      "to": "Sarnath",
+      "km": "About 9–10 km",
+      "how": "Auto or cab, heading north-east out of the city. Sources differ a little on the distance."
+    },
+    {
+      "to": "Banaras station (Manduadih)",
+      "km": "About 3 km",
+      "how": "Auto or cab. It is a different station, so check which one your train uses.",
+      "href": "/transport/banaras-station/"
+    },
+    {
+      "to": "Varanasi airport (Babatpur)",
+      "km": "About 22 km",
+      "how": "Cab or app taxi. Allow 45 minutes to an hour.",
+      "href": "/transport/varanasi-airport/"
+    },
+    {
+      "to": "Cricket stadium at Ganjari",
+      "km": "About 15–18 km",
+      "how": "Cab, app taxi or auto via the Ring Road towards Rajatalab. 40 minutes to an hour on a normal day.",
+      "href": "/stadium/how-to-reach/"
+    }
+  ],
+  "fromHereNote": "Road distances are approximate and come from the district website, travel guides and maps; we haven't driven every route ourselves yet. We don't list fares until we've checked them, so agree the fare before you set off, or use an app taxi."
 }

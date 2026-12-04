@@ -109,6 +109,30 @@ export function ListingDetail({ category: c, listing: l }: { category: CategoryC
 
           <TypeDetails l={l} />
 
+          {l.type === "transport" && l.fromHere.length > 0 && (
+            <section className="mt-10" aria-labelledby="from-here">
+              <SectionHeading id="from-here">From {l.name.replace(/ railway station$/, "")} to…</SectionHeading>
+              <ul className="card divide-y divide-border">
+                {l.fromHere.map((r) => (
+                  <li key={r.to} className="grid gap-1 px-4 py-3.5 sm:grid-cols-[13rem_6.5rem_1fr] sm:gap-4">
+                    <span className="font-semibold">
+                      {r.href ? (
+                        <Link href={r.href} className="underline underline-offset-4">
+                          {r.to}
+                        </Link>
+                      ) : (
+                        r.to
+                      )}
+                    </span>
+                    <span className="font-semibold text-gold-ink sm:font-normal sm:text-ink">{r.km}</span>
+                    <span className="text-[0.95rem] text-muted">{r.how}</span>
+                  </li>
+                ))}
+              </ul>
+              {l.fromHereNote && <p className="mt-2 text-sm text-muted">{l.fromHereNote}</p>}
+            </section>
+          )}
+
           <section className="mt-10">
             <SectionHeading>About</SectionHeading>
             <div className="prose-local" dangerouslySetInnerHTML={{ __html: descriptionHtml }} />

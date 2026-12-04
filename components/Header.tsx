@@ -18,30 +18,31 @@ const STADIUM_LINKS: NavItem[] = [
 
 // Pages that have a Hindi version. Keep in sync with app/hi/.
 const HINDI_PAIRS: Record<string, string> = {
+  "/": "/hi/",
   "/stadium/": "/hi/stadium/",
   "/stadium/matches/": "/hi/stadium/matches/",
   "/stadium/how-to-reach/": "/hi/stadium/how-to-reach/",
   "/stadium/tickets/": "/hi/stadium/tickets/",
   ...HINDI_LISTING_PAIRS,
 };
-const HINDI_HUB = "/hi/stadium/";
 
 export function Header({ categories }: { categories: NavItem[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
 
-  const items = [...STADIUM_LINKS, ...categories];
+  const items = [...STADIUM_LINKS, ...categories].map((it) => (it.href === "/" && pathname.startsWith("/hi/") ? { ...it, href: "/hi/" } : it));
   const isHindi = pathname.startsWith("/hi/");
   // Each match page has a Hindi twin at the same slug.
   const isMatch = /^\/(hi\/)?stadium\/matches\/[^/]+\/$/.test(pathname);
-  const englishHref = isMatch ? pathname.replace(/^\/hi/, "") : (Object.entries(HINDI_PAIRS).find(([, hi]) => hi === pathname)?.[0] ?? "/");
-  const hindiHref = isMatch ? (pathname.startsWith("/hi/") ? pathname : `/hi${pathname}`) : (HINDI_PAIRS[pathname] ?? HINDI_HUB);
+  // The link for the language you are already reading stays on the current page.
+  const englishHref = !isHindi ? pathname : isMatch ? pathname.replace(/^\/hi/, "") : (Object.entries(HINDI_PAIRS).find(([, hi]) => hi === pathname)?.[0] ?? "/");
+  const hindiHref = isHindi ? pathname : isMatch ? `/hi${pathname}` : (HINDI_PAIRS[pathname] ?? "/hi/");
 
   return (
     <header className="sticky top-0 z-40 bg-navy text-on-navy shadow-[0_1px_0_rgba(255,255,255,0.06)]">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:h-[72px] sm:px-6">
-        <Logo />
+        <Logo href={isHindi ? "/hi/" : "/"} />
 
         <nav aria-label="Main" className="ml-auto hidden xl:block">
           <ul className="flex items-center">

@@ -27,7 +27,7 @@ export default function HindiTicketsPage() {
       <Container>
         <Breadcrumbs
           items={[
-            { name: "होम", path: "/" },
+            { name: "होम", path: "/hi/" },
             { name: "स्टेडियम", path: "/hi/stadium/" },
             { name: "टिकट", path: "/hi/stadium/tickets/" },
           ]}
