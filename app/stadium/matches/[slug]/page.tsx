@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Params) {
   if (!m) return {};
   const when = m.date ? formatDateRange(m.date, m.endDate) : "date to be confirmed";
   return pageMeta({
-    title: `${m.title}, ${when} – Varanasi stadium match`,
+    title: getMatches().filter((x) => x.date)[0]?.id === m.id ? `${m.title}: first match at Varanasi stadium, ${when}` : `${m.title}, ${when} – Varanasi stadium match`,
     description: `${m.title} at the Varanasi International Cricket Stadium, Ganjari: ${when}. Dates, start time, how to reach, what's known about entry, and where to follow the score.`,
     path: `/stadium/matches/${m.slug}/`,
     hindiPath: `/hi/stadium/matches/${m.slug}/`,

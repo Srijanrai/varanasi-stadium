@@ -9,13 +9,22 @@ import { AlertCta } from "@/components/AlertCta";
 import { Breadcrumbs, Container, FaqList, PageIntro, SectionHeading } from "@/components/ui";
 import { StadiumNext } from "@/components/StadiumNext";
 
-export const metadata = pageMeta({
-  title: "Varanasi Cricket Stadium match schedule – announced fixtures",
-  description:
-    "Varanasi cricket stadium match schedule: officially announced fixtures only, when the first match is, and how to tell a real schedule from a rumour.",
-  path: "/stadium/matches/",
-  hindiPath: "/hi/stadium/matches/",
-});
+/** The one-line answer to "when is the match", used in the Google description and at the top of the page. */
+function answer() {
+  const matches = getMatches();
+  const next = matches.find((m) => m.status === "announced");
+  if (next) return `${next.title}: ${next.date ? formatDateRange(next.date, next.endDate) : "date to be confirmed"}.`;
+  const last = matches.filter((m) => m.status === "completed" && m.date).at(-1);
+  return `No upcoming match is announced yet.${last ? ` Last match: ${last.title}, ${formatDateRange(last.date!, last.endDate)}.` : ""}`;
+}
+
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Varanasi Cricket Stadium match schedule – announced fixtures",
+    description: `Varanasi cricket stadium match schedule. ${answer()} Only fixtures announced by BCCI or UPCA; rumours stay off this page.`,
+    path: "/stadium/matches/",
+    hindiPath: "/hi/stadium/matches/",
+  });
 
 export default function MatchesPage() {
   const matches = getMatches();
@@ -37,7 +46,7 @@ export default function MatchesPage() {
         title="Varanasi cricket stadium match schedule"
         lead={
           upcoming.length
-            ? "These are the matches BCCI or UPCA have officially announced for the Varanasi stadium. News reports and rumours stay off this page."
+            ? answer() + " These are the matches BCCI or UPCA have officially announced for the Varanasi stadium. News reports and rumours stay off this page."
             : "No match at the Varanasi stadium has been officially announced yet. We list a match here only once BCCI or UPCA confirms it; news reports and rumours stay off this page."
         }
       />

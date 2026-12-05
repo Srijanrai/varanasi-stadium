@@ -15,9 +15,10 @@ import { IconBus, IconPin, IconPlane, IconRoute } from "@/components/icons";
 import { StadiumNext } from "@/components/StadiumNext";
 
 export const metadata = pageMeta({
-  title: "How to reach Varanasi Cricket Stadium (Ganjari) – routes & timings",
+  // People search "distance" far more than "how to reach" (Search Console, Dec 2026).
+  title: "Varanasi Cricket Stadium distance: from Cantt, airport & ghats",
   description:
-    "Routes to the Ganjari stadium from Cantt station, the ghats, Assi, BHU and the airport, with distances, when to leave on match day, and local tips.",
+    "Varanasi cricket stadium (Ganjari) is roughly 15–18 km by road from Varanasi Junction (Cantt) and about 20–25 km from the airport. Routes, when to leave on match day, and tips.",
   path: "/stadium/how-to-reach/",
   hindiPath: "/hi/stadium/how-to-reach/",
 });
@@ -51,7 +52,7 @@ export default function HowToReachPage() {
       />
       <PageIntro
         title="How to reach Varanasi cricket stadium"
-        lead="The stadium is at Ganjari, near Rajatalab on the Prayagraj side of Varanasi, roughly 15–18 km by road from Cantt station. It's outside the part of the city most visitors know, so plan the trip, especially on a match day when thousands of people are heading the same way."
+        lead="The stadium is at Ganjari, near Rajatalab on the Prayagraj side of Varanasi, roughly 15–18 km by road from Varanasi Junction (Cantt) station and about 20–25 km from the airport. It's outside the part of the city most visitors know, so plan the trip, especially on a match day when thousands of people are heading the same way."
       />
       <ul className="card grid grid-cols-2 gap-y-4 p-4 sm:grid-cols-4 sm:p-5">
         {[

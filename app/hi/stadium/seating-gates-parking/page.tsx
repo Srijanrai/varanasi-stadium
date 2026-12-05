@@ -11,7 +11,7 @@ import { Breadcrumbs, Container, FaqList, PageIntro, QuickAnswers, SectionHeadin
 const PATH = "/hi/stadium/seating-gates-parking/";
 
 export const metadata = pageMeta({
-  title: "वाराणसी क्रिकेट स्टेडियम: सीटें, गेट, पार्किंग और सुविधाएँ",
+  title: "वाराणसी क्रिकेट स्टेडियम में कितनी सीटें हैं? गेट और पार्किंग",
   description:
     "वाराणसी (गंजारी) क्रिकेट स्टेडियम में कितनी सीटें हैं, कितने गेट हैं, पार्किंग कहाँ है, और क्या अभी घोषित नहीं हुआ है। हर आँकड़ा स्रोत के साथ।",
   path: PATH,

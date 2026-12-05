@@ -10,13 +10,23 @@ import { ShareWhatsApp } from "@/components/ShareWhatsApp";
 import { Breadcrumbs, Container, FaqList, PageIntro, SectionHeading } from "@/components/ui";
 import { StadiumNext } from "@/components/StadiumNext";
 
-export const metadata = pageMeta({
-  title: "वाराणसी स्टेडियम में मैच कब है? – घोषित मैच और शेड्यूल",
-  description:
-    "वाराणसी (गंजारी) क्रिकेट स्टेडियम का मैच शेड्यूल: सिर्फ़ BCCI या UPCA द्वारा घोषित मैच, पहला मैच कब होगा, और असली शेड्यूल को अफ़वाह से कैसे अलग करें।",
-  path: "/hi/stadium/matches/",
-  englishPath: "/stadium/matches/",
-});
+/** The one-line answer to "match kab hai", used in the Google description and at the top of the page. */
+function answer() {
+  const matches = getMatches();
+  const next = matches.find((m) => m.status === "announced");
+  if (next) return `${next.titleHi ?? next.title}: ${next.date ? formatDateRange(next.date, next.endDate, "hi-IN") : "तारीख़ तय नहीं"}।`;
+  const last = matches.filter((m) => m.status === "completed" && m.date).at(-1);
+  return `अभी कोई अगला मैच घोषित नहीं है।${last ? ` पिछला मैच: ${last.titleHi ?? last.title}, ${formatDateRange(last.date!, last.endDate, "hi-IN")}।` : ""}`;
+}
+
+export const generateMetadata = () =>
+  pageMeta({
+    // Most searches are typed in Roman Hindi ("varanasi stadium me match kab hai"), so the title carries both scripts.
+    title: "वाराणसी स्टेडियम में मैच कब है? (Match Kab Hai) – शेड्यूल",
+    description: `Varanasi stadium me match kab hai? ${answer()} सिर्फ़ BCCI या UPCA द्वारा घोषित मैच; अफ़वाहें यहाँ नहीं आतीं।`,
+    path: "/hi/stadium/matches/",
+    englishPath: "/stadium/matches/",
+  });
 
 // Hindi twin of /stadium/matches/. Fixtures come from the same content/matches files, so there is one place to update.
 export default function HindiMatchesPage() {
@@ -39,7 +49,7 @@ export default function HindiMatchesPage() {
           title="वाराणसी स्टेडियम में मैच कब है?"
           lead={
             upcoming.length
-              ? "ये वे मैच हैं जिनका ऐलान BCCI या UPCA ने वाराणसी स्टेडियम के लिए आधिकारिक रूप से किया है। ख़बरों की अटकलें और अफ़वाहें इस पेज पर नहीं आतीं।"
+              ? answer() + " ये वे मैच हैं जिनका ऐलान BCCI या UPCA ने वाराणसी स्टेडियम के लिए आधिकारिक रूप से किया है। ख़बरों की अटकलें और अफ़वाहें इस पेज पर नहीं आतीं।"
               : "वाराणसी स्टेडियम में अभी कोई मैच आधिकारिक रूप से घोषित नहीं हुआ है। हम कोई मैच तभी जोड़ते हैं जब BCCI या UPCA उसकी पुष्टि करें; ख़बरों की अटकलें और अफ़वाहें यहाँ नहीं आतीं।"
           }
         />

@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Params) {
   const title = m.titleHi ?? m.title;
   const when = m.date ? formatDateRange(m.date, m.endDate, "hi-IN") : "तारीख़ तय नहीं";
   return pageMeta({
-    title: `${title}, ${when} – वाराणसी स्टेडियम का मैच`,
+    title: getMatches().filter((x) => x.date)[0]?.id === m.id ? `${title}: वाराणसी स्टेडियम का पहला मैच, ${when}` : `${title}, ${when} – वाराणसी स्टेडियम का मैच`,
     description: `वाराणसी अंतरराष्ट्रीय क्रिकेट स्टेडियम, गंजारी में ${title}: ${when}। तारीख़, खेल का समय, स्टेडियम कैसे पहुँचें, एंट्री के बारे में क्या पता है और स्कोर कहाँ देखें।`,
     path: `/hi/stadium/matches/${m.slug}/`,
     englishPath: `/stadium/matches/${m.slug}/`,

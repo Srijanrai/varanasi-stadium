@@ -12,7 +12,7 @@ import { Breadcrumbs, Container, FaqList, PageIntro, QuickAnswers, SectionHeadin
 const PATH = "/stadium/seating-gates-parking/";
 
 export const metadata = pageMeta({
-  title: "Varanasi Cricket Stadium seating capacity, gates, parking & facilities",
+  title: "Varanasi Cricket Stadium seating capacity, gates & parking",
   description:
     "Varanasi (Ganjari) cricket stadium: about 30,000 seats, six entry gates, parking for about 1,500 vehicles, 32 corporate boxes and what is still not announced, with sources.",
   path: PATH,
