@@ -20,3 +20,14 @@
   to = "https://us.i.posthog.com/:splat"
   status = 200
   force = true
+
+# The share image and the iPhone icon are built as files without an extension, so say what they are.
+[[headers]]
+  for = "/opengraph-image"
+  [headers.values]
+    Content-Type = "image/png"
+
+[[headers]]
+  for = "/apple-icon"
+  [headers.values]
+    Content-Type = "image/png"

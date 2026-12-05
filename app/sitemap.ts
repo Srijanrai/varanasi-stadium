@@ -6,6 +6,9 @@ import { getAreas, getMatches, getPosts, getStadium } from "@/lib/data/content";
 import { listingUrl } from "@/lib/seo/jsonld";
 import { HINDI_LISTING_PAIRS } from "@/lib/hindi";
 
+// Built once at build time (the site is a static export).
+export const dynamic = "force-static";
+
 // One sitemap is fine below ~5,000 URLs; switch to generateSitemaps() per type after that.
 export default function sitemap(): MetadataRoute.Sitemap {
   const stadiumDate = getStadium().lastChecked;

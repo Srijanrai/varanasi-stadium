@@ -236,5 +236,8 @@ export function PostView({ kind, slug }: { kind: PostKind; slug: string }) {
 }
 
 export function postParams(kind: PostKind) {
-  return getPosts(kind).map((p) => ({ slug: p.slug }));
+  const params = getPosts(kind).map((p) => ({ slug: p.slug }));
+  // A static export refuses to build a [slug] route with no pages at all. While a section has no
+  // published posts, build one placeholder path; it renders the "not found" page and is not linked or in the sitemap.
+  return params.length ? params : [{ slug: "no-posts-yet" }];
 }
