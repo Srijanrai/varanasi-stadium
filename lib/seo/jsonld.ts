@@ -118,7 +118,7 @@ export function stadiumJsonLd(): Json {
     "@context": "https://schema.org",
     "@type": "StadiumOrArena",
     name: "Varanasi International Cricket Stadium",
-    alternateName: "Ganjari Cricket Stadium",
+    alternateName: ["Ganjari Stadium", "Ganjari Cricket Stadium", "Varanasi Cricket Stadium", "वाराणसी अंतरराष्ट्रीय क्रिकेट स्टेडियम", "गंजारी स्टेडियम"],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Ganjari, Rajatalab, Varanasi",

@@ -7,6 +7,14 @@
   "ticketSeller": null,
   "facts": [
     {
+      "label": "Name",
+      "value": "Varanasi International Cricket Stadium (Ganjari stadium)",
+      "source": {
+        "label": "BCCI match centre",
+        "url": "https://www.bcci.tv/matches/c55feee1-3a3e-458e-8d9a-e84647e92553/uttar-pradesh-under-19s-vs-pondicherry"
+      }
+    },
+    {
       "label": "Location",
       "value": "Ganjari, near Rajatalab, Varanasi",
       "source": {

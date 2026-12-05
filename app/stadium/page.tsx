@@ -15,9 +15,10 @@ import { Breadcrumbs, Container, FaqList, QuickAnswers, SectionHeading, Sources 
 import { StadiumNext } from "@/components/StadiumNext";
 
 export const metadata = pageMeta({
-  title: "Varanasi International Cricket Stadium (Ganjari) – status, matches",
+  // Written around what people search: "varanasi cricket stadium", "ganjari stadium", name, capacity, location, match.
+  title: "Varanasi Cricket Stadium (Ganjari): Seats, Location, Matches",
   description:
-    "Everything we know about the new Varanasi international cricket stadium at Ganjari: construction status, first match, tickets, seating and how to get there.",
+    "Varanasi International Cricket Stadium, also called Ganjari stadium, is near Rajatalab and seats about 30,000. First match: 3–6 Dec 2026. Tickets, route and updates.",
   path: "/stadium/",
   hindiPath: "/hi/stadium/",
 });
@@ -59,8 +60,10 @@ export default function StadiumPage() {
       </div>
 
       <p className="mt-6 max-w-[62ch] text-[1.05rem] text-muted">
-        Varanasi&apos;s new Ganjari stadium is in its final works, and BCCI has listed its first match: an Under-19 Cooch
-        Behar Trophy game from 3 December 2026. Here&apos;s what&apos;s confirmed, what&apos;s only talk, and how to plan your visit.
+        The <strong className="text-ink">Varanasi International Cricket Stadium</strong>, also called the Ganjari stadium, is at
+        Ganjari near Rajatalab, roughly 15–18 km by road from Varanasi Cantt station. It seats about 30,000. BCCI listed its
+        first match, an Under-19 Cooch Behar Trophy game, for 3–6 December 2026, reported to be a closed-door match.
+        {stadium.ticketStatus !== "on-sale" && " No tickets are on sale."} Here&apos;s what&apos;s confirmed, what&apos;s only talk, and how to plan your visit.
       </p>
 
       <div className="mt-6">
