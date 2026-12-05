@@ -22,14 +22,18 @@ production deployment.** Draft pages always carry a `noindex` tag. On preview/st
 
 ## Checking SEO with Lighthouse
 
-Lighthouse is installed in the project. Audit the **production** build (drafts hidden), in a separate folder so a
-running `npm run dev` isn't disturbed:
+Lighthouse is installed in the project. The site is a **static export** (`output: "export"` in `next.config.ts`):
+`next build` writes plain HTML files and there is no `next start`. Audit the **production** build (drafts hidden) by
+exporting to a separate folder and serving the files. Stop `npm run dev` first, because the build also rewrites `.next`.
 
 ```bash
-NEXT_DIST_DIR=.next-audit NEXT_PUBLIC_SITE_URL=http://localhost:3077 SHOW_DRAFTS=0 npx next build
-NEXT_DIST_DIR=.next-audit NEXT_PUBLIC_SITE_URL=http://localhost:3077 SHOW_DRAFTS=0 npx next start -p 3077
+NEXT_DIST_DIR=.next-audit NEXT_PUBLIC_IMAGE_CDN=off NEXT_PUBLIC_SITE_URL=http://localhost:3077 SHOW_DRAFTS=0 npx next build
+python3 -m http.server 3077 --directory .next-audit
 npx lighthouse http://localhost:3077/stadium/ --only-categories=seo,accessibility,best-practices --view
 ```
+
+`NEXT_PUBLIC_IMAGE_CDN=off` makes photos load straight from `/public` (see `lib/image-loader.ts`). On Netlify, leave it
+unset so photos go through Netlify's Image CDN. Netlify publishes the exported folder itself; nothing runs on a server.
 
 Last run (25 Oct 2026): SEO 100, Accessibility 100, Best Practices 100 on all audited pages. Draft listing pages
 are expected to fail "Page is blocked from indexing" — that's the safety net working.
