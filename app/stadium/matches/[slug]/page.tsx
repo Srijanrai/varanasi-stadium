@@ -32,7 +32,10 @@ export async function generateMetadata({ params }: Params) {
   const when = m.date ? formatDateRange(m.date, m.endDate) : "date to be confirmed";
   return pageMeta({
     title: getMatches().filter((x) => x.date)[0]?.id === m.id ? `${m.title}: first match at Varanasi stadium, ${when}` : `${m.title}, ${when} – Varanasi stadium match`,
-    description: `${m.title} at the Varanasi International Cricket Stadium, Ganjari: ${when}. Dates, start time, how to reach, what's known about entry, and where to follow the score.`,
+    description:
+      m.status === "completed" && m.result
+        ? `${m.title} at the Varanasi International Cricket Stadium, Ganjari, ${when}. Result: ${m.result}`
+        : `${m.title} at the Varanasi International Cricket Stadium, Ganjari: ${when}. Dates, start time, how to reach, what's known about entry, and where to follow the score.`,
     path: `/stadium/matches/${m.slug}/`,
     hindiPath: `/hi/stadium/matches/${m.slug}/`,
   });
@@ -54,21 +57,25 @@ export default async function MatchPage({ params }: Params) {
 
   const faqs = [
     {
-      q: `When is the ${m.title} match in Varanasi?`,
-      a: `${when}${time ? `, with play scheduled to start at ${time} each day` : ""}, at the Varanasi International Cricket Stadium in Ganjari. This comes from BCCI's match centre.`,
+      q: played ? `When was the ${m.title} match in Varanasi played, and who won?` : `When is the ${m.title} match in Varanasi?`,
+      a: played
+        ? `It was played on ${when} at the Varanasi International Cricket Stadium in Ganjari. ${m.result ?? ""} This comes from BCCI's match centre.`
+        : `${when}${time ? `, with play scheduled to start at ${time} each day` : ""}, at the Varanasi International Cricket Stadium in Ganjari. This comes from BCCI's match centre.`,
     },
     ...(first
       ? [{ q: "Is this the first match at the Varanasi stadium?", a: "Yes, it is the first match BCCI has listed at this ground. It is an Under-19 domestic match, not an international or IPL game." }]
       : []),
     {
-      q: "Are tickets needed? Can the public watch?",
-      a: onSale
+      q: played ? "Could the public watch this match?" : "Are tickets needed? Can the public watch?",
+      a: played && closed
+        ? "No. The match was reported to be closed-door: UPCA's CEO was quoted as saying outsiders would not be allowed in, because machinery and materials were still on the premises. There were no tickets or passes."
+        : onSale
         ? `Tickets are on sale at ${stadium.ticketSeller!.name}. Buy only from the official link on our tickets page.`
         : closed
           ? "No. This match is reported to be closed-door: UPCA's CEO is quoted as saying outsiders will not be allowed in, because machinery and materials are still on the premises. There are no tickets or passes, so don't pay anyone for one."
           : "No ticket sale and no public-entry arrangement has been announced for this match. Don't pay anyone for a ticket or a pass. We'll update this page if BCCI or UPCA announce anything.",
     },
-    { q: "Where can I follow the score?", a: "On BCCI's match centre, which has the official scorecard for this match. The link is on this page." },
+    { q: played ? "Where is the full scorecard?" : "Where can I follow the score?", a: "On BCCI's match centre, which has the official scorecard for this match. The link is on this page." },
   ];
 
   return (
@@ -96,10 +103,10 @@ export default async function MatchPage({ params }: Params) {
         checked={stadium.lastChecked}
         items={[
           `Dates: ${when}${days > 1 ? ` (${days}-day match)` : ""}`,
-          ...(time ? [`Start of play: ${time} IST each day`] : []),
+          ...(time && !played ? [`Start of play: ${time} IST each day`] : []),
           `Competition: ${m.competition}`,
           "Venue: Varanasi International Cricket Stadium, Ganjari, near Rajatalab",
-          onSale ? `Tickets: on sale at ${stadium.ticketSeller!.name}` : closed ? "Public entry: none, the match is reported to be closed-door" : "Tickets and entry: nothing announced",
+          onSale ? `Tickets: on sale at ${stadium.ticketSeller!.name}` : closed ? `Public entry: none, the match ${played ? "was" : "is"} reported to be closed-door` : "Tickets and entry: nothing announced",
           ...(m.result ? [`Result: ${m.result}`] : []),
         ]}
       />

@@ -137,7 +137,7 @@ export default function HindiHomePage() {
               <div className="absolute inset-y-0 left-0 flex max-w-md flex-col justify-end p-5 text-white sm:justify-center sm:p-8">
                 <p className="text-xs font-semibold text-gold">गंजारी, राजातालाब</p>
                 <h3 className="mt-1 text-[clamp(1.2rem,3.4vw,1.8rem)] font-extrabold leading-snug">वाराणसी अंतरराष्ट्रीय क्रिकेट स्टेडियम</h3>
-                <p className="mt-1 text-sm text-white/80">लगभग 30,000 सीटें। पहला मैच 3 दिसंबर 2026।</p>
+                <p className="mt-1 text-sm text-white/80">लगभग 30,000 सीटें। पहला मैच 3–6 दिसंबर 2026 को हुआ।</p>
                 <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-gold">
                   पूरी स्टेडियम गाइड <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </span>

@@ -41,7 +41,7 @@ export default function TicketsPage() {
         <p className="mt-1">
           {onSale
             ? "Buy only from the official link below."
-            : "The first match here (3–6 Dec, Under-19 Cooch Behar Trophy) is reported to be closed-door, with no public entry. There are no tickets or passes for it."}
+            : "The first match here (3–6 Dec, Under-19 Cooch Behar Trophy) was reported to be closed-door, with no public entry. No next match and no ticket sale has been announced."}
         </p>
         {onSale && (
           <a

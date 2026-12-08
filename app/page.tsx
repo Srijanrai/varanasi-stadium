@@ -208,7 +208,7 @@ export default function HomePage() {
           <InfoCard
             Icon={IconTicket}
             title="No tickets on sale"
-            body="The first match (3–6 Dec, Under-19) is reported to be closed-door, with no public entry. Anyone selling tickets for this stadium today is running a scam."
+            body="The first match (3–6 Dec, Under-19) was reported to be closed-door, and no next match is announced. Anyone selling tickets for this stadium today is running a scam."
             href="/stadium/tickets/"
             cta="How tickets will work"
           />

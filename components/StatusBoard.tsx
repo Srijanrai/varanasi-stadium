@@ -1,10 +1,10 @@
 import Link from "next/link";
-import type { Stadium } from "@/lib/data/content";
+import { getMatches, type Stadium } from "@/lib/data/content";
 import type { Match } from "@/lib/schema/listing";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatDateRange } from "@/lib/format";
 import { IconCalendar, IconCrane, IconTicket } from "./icons";
 
-/** Three status cards: construction (with progress bar), first match, tickets. */
+/** Three status cards: construction (with progress bar), first or next match, tickets. */
 export function StatusBoard({
   stadium,
   nextMatch,
@@ -19,10 +19,14 @@ export function StatusBoard({
     ? { built: "निर्माण", match: "पहला मैच", tickets: "टिकट", none: "घोषित नहीं", noSale: "बिक्री शुरू नहीं", onSale: "बिक्री जारी", checked: "आख़िरी जाँच", builtNote: "90% से ज़्यादा, आख़िरी काम जारी", matchNote: "अभी कोई आधिकारिक तारीख़ नहीं", matchSet: "BCCI की सूची के अनुसार", ticketNote: "हम टिकट नहीं बेचते" }
     : { built: "Construction progress", match: "First match", tickets: "Tickets", none: "Not announced", noSale: "Not on sale", onSale: "On sale", checked: "Last checked", builtNote: "Over 90%, final works under way.", matchNote: "No official date yet.", matchSet: "Listed by BCCI.", ticketNote: "We never sell tickets." };
   const ticketsOpen = stadium.ticketStatus === "on-sale";
+  // Once a match has been played here, the middle card is about the next match and names the last one.
+  const last = getMatches().filter((m) => m.status === "completed" && m.date).at(-1);
+  const matchLabel = last ? (hi ? "अगला मैच" : "Next match") : t.match;
+  const lastNote = last ? (hi ? `पिछला मैच: ${formatDateRange(last.date!, last.endDate, "hi-IN")}` : `Last match: ${formatDateRange(last.date!, last.endDate)}.`) : t.matchNote;
 
   const cards = [
     { label: t.built, value: `~ ${stadium.progressPercent}%`, note: t.builtNote, href: "/stadium/construction-updates/", Icon: IconCrane, danger: false, progress: stadium.progressPercent },
-    { label: t.match, value: nextMatch?.date ? formatDate(nextMatch.date, hi ? "hi-IN" : "en-IN") : t.none, note: nextMatch ? t.matchSet : t.matchNote, href: hi ? "/hi/stadium/matches/" : "/stadium/matches/", Icon: IconCalendar, danger: false, redIcon: true },
+    { label: matchLabel, value: nextMatch?.date ? formatDate(nextMatch.date, hi ? "hi-IN" : "en-IN") : t.none, note: nextMatch ? t.matchSet : lastNote, href: hi ? "/hi/stadium/matches/" : "/stadium/matches/", Icon: IconCalendar, danger: false, redIcon: true },
     { label: t.tickets, value: ticketsOpen ? t.onSale : t.noSale, note: t.ticketNote, href: hi ? "/hi/stadium/tickets/" : "/stadium/tickets/", Icon: IconTicket, danger: !ticketsOpen },
   ];
 
