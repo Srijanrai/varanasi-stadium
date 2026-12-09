@@ -164,6 +164,11 @@ export const MatchSchema = z.object({
   /** Final result line, once the match is over. */
   result: z.string().optional(),
   resultHi: z.string().optional(),
+  /** Innings in the order they were played, from the official scorecard, once the match is over. */
+  innings: z.array(z.object({ team: z.string(), teamHi: z.string().optional(), score: z.string(), overs: z.string() })).default([]),
+  /** Two or three plain sentences on how the result came, using only figures in the scorecard. */
+  summary: z.string().optional(),
+  summaryHi: z.string().optional(),
   status: z.enum(["announced", "tentative", "completed"]),
   /** Whether the public can attend. "closed-door" and "open" need entrySource. */
   entry: z.enum(["open", "tickets", "closed-door", "not-announced"]).default("not-announced"),

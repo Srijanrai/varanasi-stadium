@@ -129,6 +129,29 @@ export default async function MatchPage({ params }: Params) {
         <section className="mt-12">
           <SectionHeading>{played ? "Result" : "Match so far"}</SectionHeading>
           {m.result && <p className="text-[1.15rem] font-semibold">{m.result}</p>}
+          {(m.summary) && <p className="mt-3 max-w-[68ch]">{m.summary}</p>}
+          {m.innings.length > 0 && (
+            <div className="mt-4 max-w-xl overflow-x-auto">
+              <table className="w-full text-left text-[0.95rem]">
+                <thead>
+                  <tr className="border-b border-border text-sm text-muted">
+                    <th className="py-2 pr-4 font-medium">Innings</th>
+                    <th className="py-2 pr-4 font-medium">Score</th>
+                    <th className="py-2 font-medium">Overs</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {m.innings.map((i) => (
+                    <tr key={i.team}>
+                      <td className="py-2 pr-4">{i.team}</td>
+                      <td className="py-2 pr-4 font-semibold">{i.score}</td>
+                      <td className="py-2">{i.overs}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
           {m.log.length > 0 && (
             <ol className="mt-4 max-w-[70ch] space-y-3">
               {m.log.map((d) => (

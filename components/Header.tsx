@@ -25,6 +25,7 @@ const HINDI_PAIRS: Record<string, string> = {
   "/stadium/tickets/": "/hi/stadium/tickets/",
   "/stadium/seating-gates-parking/": "/hi/stadium/seating-gates-parking/",
   "/stadium/wpl-2027/": "/hi/stadium/wpl-2027/",
+  "/festivals/2027/": "/hi/festivals/2027/",
   ...HINDI_LISTING_PAIRS,
 };
 

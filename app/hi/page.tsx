@@ -1,5 +1,6 @@
+import { todayFestivals } from "@/components/FestivalCalendarPage";
 import Link from "next/link";
-import { getHindiPost, getMatches, getNextMatch, getPosts, getSiteImages, getStadium } from "@/lib/data/content";
+import { getMatches, getNextMatch, getPosts, getSiteImages, getStadium } from "@/lib/data/content";
 import { getListing, getLiveCategories } from "@/lib/data/listings";
 import { pageMeta } from "@/lib/seo/meta";
 import { webPageJsonLd } from "@/lib/seo/jsonld";
@@ -47,7 +48,7 @@ export default function HindiHomePage() {
     ...(live.has("ghat") ? [{ href: "/ghats/", title: "घाट", body: "नाव, सुबह और शाम", Icon: IconWaves, en: true }] : []),
     ...(live.has("temple") ? [{ href: "/temples/", title: "मंदिर", body: "दर्शन का समय और रास्ता", Icon: IconTemple, en: true }] : []),
     ...(live.has("hotel") ? [{ href: "/hotels/", title: "कहाँ रुकें", body: "स्टेडियम और घाटों के पास होटल", Icon: IconBed, en: true }] : []),
-    ...(getPosts("festivals").length ? [{ href: "/festivals/", title: "त्योहार", body: "तारीख़ें और क्या उम्मीद करें", Icon: IconCalendar, en: true }] : []),
+    ...(getPosts("festivals").length ? [{ href: "/hi/festivals/2027/", title: "त्योहार 2027", body: "तारीख़ें और कितनी भीड़ रहेगी", Icon: IconCalendar, en: false }] : []),
   ];
 
   const linkCard = (c: { href: string; title: string; body: string; Icon: (p: { className?: string }) => React.ReactElement; en?: boolean }) => (
@@ -119,9 +120,7 @@ export default function HindiHomePage() {
           matches={getMatches()
             .filter((m) => m.date && m.status !== "tentative")
             .map((m) => ({ title: m.titleHi ?? m.title, href: `/hi/stadium/matches/${m.slug}/`, start: m.date!.slice(0, 10), end: m.endDate ?? m.date!.slice(0, 10), entry: m.entry }))}
-          festivals={getPosts("festivals")
-            .filter((p) => p.event)
-            .map((p) => ({ name: p.event!.nameHi ?? p.event!.name.replace(/ in Varanasi$/, ""), href: getHindiPost("festivals", p.slug) ? `/hi/festivals/${p.slug}/` : `/festivals/${p.slug}/`, start: p.event!.startDate, end: p.event!.endDate ?? p.event!.startDate }))}
+          festivals={todayFestivals("hi")}
           aartiHref={aarti ? "/guides/ganga-aarti-varanasi-timings/" : null}
         />
       </Container>

@@ -36,3 +36,9 @@
   for = "/manifest.webmanifest"
   [headers.values]
     Content-Type = "application/manifest+json"
+
+# Festival calendar files: served as calendar entries so phones offer "add to calendar".
+[[headers]]
+  for = "/festivals/2027/*.ics"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"

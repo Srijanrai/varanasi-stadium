@@ -10,7 +10,9 @@ export type TrackEvent =
   | "planner_used"
   | "affiliate_click"
   | "poll_answer" // the one-question poll: params { question, answer, page }
-  | "discover_click"; // a tap on a "what next" card: params { from, to }
+  | "discover_click" // a tap on a "what next" card: params { from, to }
+  | "calendar_add" // festival added to a calendar: params { festival, via, lang }
+  | "calendar_filter"; // travel dates picked on the festival calendar: params { lang }
 
 type Params = Record<string, string | number | undefined>;
 

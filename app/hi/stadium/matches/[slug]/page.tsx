@@ -137,6 +137,29 @@ export default async function HindiMatchPage({ params }: Params) {
           <section className="mt-12">
             <SectionHeading>{played ? "नतीजा" : "अब तक का मैच"}</SectionHeading>
             {result && <p className="text-[1.15rem] font-semibold">{result}</p>}
+          {(m.summaryHi ?? m.summary) && <p className="mt-3 max-w-[68ch]">{m.summaryHi ?? m.summary}</p>}
+          {m.innings.length > 0 && (
+            <div className="mt-4 max-w-xl overflow-x-auto">
+              <table className="w-full text-left text-[0.95rem]">
+                <thead>
+                  <tr className="border-b border-border text-sm text-muted">
+                    <th className="py-2 pr-4 font-medium">पारी</th>
+                    <th className="py-2 pr-4 font-medium">स्कोर</th>
+                    <th className="py-2 font-medium">ओवर</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {m.innings.map((i) => (
+                    <tr key={i.team}>
+                      <td className="py-2 pr-4">{i.teamHi ?? i.team}</td>
+                      <td className="py-2 pr-4 font-semibold">{i.score}</td>
+                      <td className="py-2">{i.overs}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
             {m.log.length > 0 && (
               <ol className="mt-4 max-w-[70ch] space-y-3">
                 {m.log.map((d) => (

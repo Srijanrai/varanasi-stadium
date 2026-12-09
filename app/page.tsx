@@ -1,3 +1,4 @@
+import { todayFestivals } from "@/components/FestivalCalendarPage";
 import { TodayInVaranasi } from "@/components/TodayInVaranasi";
 import Link from "next/link";
 import { getMatches, getNextMatch, getPosts, getSiteImages, getStadium } from "@/lib/data/content";
@@ -137,9 +138,7 @@ export default function HomePage() {
           matches={getMatches()
             .filter((m) => m.date && m.status !== "tentative")
             .map((m) => ({ title: m.title, href: `/stadium/matches/${m.slug}/`, start: m.date!.slice(0, 10), end: m.endDate ?? m.date!.slice(0, 10), entry: m.entry }))}
-          festivals={getPosts("festivals")
-            .filter((p) => p.event)
-            .map((p) => ({ name: p.event!.name.replace(/ in Varanasi$/, ""), href: `/festivals/${p.slug}/`, start: p.event!.startDate, end: p.event!.endDate ?? p.event!.startDate }))}
+          festivals={todayFestivals("en")}
           aartiHref={getPosts("guides").some((p) => p.slug === "ganga-aarti-varanasi-timings") ? "/guides/ganga-aarti-varanasi-timings/" : null}
         />
       </Container>

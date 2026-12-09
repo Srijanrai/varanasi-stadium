@@ -1,0 +1,308 @@
+{
+  "year": 2027,
+  "lastChecked": "2026-12-09",
+  "dateSource": {
+    "label": "Drik Panchang – Hindu calendar 2027, Varanasi",
+    "url": "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1253405"
+  },
+  "events": [
+    {
+      "id": "makar-sankranti",
+      "name": "Makar Sankranti",
+      "nameHi": "मकर संक्रांति",
+      "start": "2027-01-15",
+      "where": "Ganga ghats: Dashashwamedh, Panchganga, Assi",
+      "whereHi": "गंगा घाट: दशाश्वमेध, पंचगंगा, अस्सी",
+      "what": "Morning dip in the Ganga, khichdi offerings and kite flying across the city.",
+      "whatHi": "सुबह गंगा स्नान, खिचड़ी का भोग और पूरे शहर में पतंगबाज़ी।",
+      "crowd": "high",
+      "plan": "Ghat lanes are packed from before dawn. Walk the last stretch and stay within walking distance of the ghats if you want the morning dip.",
+      "planHi": "घाट की गलियाँ भोर से पहले ही भर जाती हैं। आख़िरी हिस्सा पैदल चलिए, और सुबह का स्नान करना हो तो घाट से पैदल दूरी पर रुकिए।",
+      "guide": "makar-sankranti-varanasi"
+    },
+    {
+      "id": "mauni-amavasya",
+      "name": "Mauni Amavasya",
+      "nameHi": "मौनी अमावस्या",
+      "start": "2027-02-06",
+      "where": "Ganga ghats, mainly Dashashwamedh to Assi",
+      "whereHi": "गंगा घाट, ख़ासकर दशाश्वमेध से अस्सी तक",
+      "what": "The biggest bathing day of the month of Magh. Many pilgrims come on to Varanasi from the Magh Mela at Prayagraj.",
+      "whatHi": "माघ महीने का सबसे बड़ा स्नान। प्रयागराज के माघ मेले से बहुत से श्रद्धालु काशी भी आते हैं।",
+      "crowd": "high",
+      "plan": "Expect long queues at Kashi Vishwanath for a few days on either side. Book rooms early if your dates are fixed.",
+      "planHi": "आगे-पीछे के कुछ दिन काशी विश्वनाथ में लंबी कतार रहती है। तारीख़ें तय हों तो कमरा पहले बुक कर लीजिए।",
+      "source": {
+        "label": "Telangana Today (IANS) – devotees at Varanasi ghats on Mauni Amavasya (18 Jan 2026)",
+        "url": "https://telanganatoday.com/devotees-throng-haridwar-varanasi-prayagraj-to-take-holy-dip-on-mauni-amavasya"
+      }
+    },
+    {
+      "id": "vasant-panchami",
+      "name": "Vasant Panchami",
+      "nameHi": "वसंत पंचमी",
+      "start": "2027-02-11",
+      "where": "Ghats, and Saraswati puja pandals across the city",
+      "whereHi": "घाट, और शहर भर के सरस्वती पूजा पंडाल",
+      "what": "Saraswati puja and a bathing day of Magh. Banaras Hindu University marks its foundation day on this date.",
+      "whatHi": "सरस्वती पूजा और माघ का स्नान पर्व। काशी हिंदू विश्वविद्यालय इसी दिन अपना स्थापना दिवस मनाता है।",
+      "crowd": "moderate",
+      "plan": "A normal sightseeing day. Ghats are busier than usual in the morning.",
+      "planHi": "घूमने के लिए सामान्य दिन। सुबह घाटों पर रोज़ से ज़्यादा भीड़ रहती है।"
+    },
+    {
+      "id": "magh-purnima",
+      "name": "Magh Purnima and Guru Ravidas Jayanti",
+      "nameHi": "माघ पूर्णिमा और गुरु रविदास जयंती",
+      "start": "2027-02-20",
+      "where": "Ganga ghats; Guru Ravidas Janam Asthan, Seer Goverdhanpur (near BHU)",
+      "whereHi": "गंगा घाट; गुरु रविदास जन्म स्थान, सीर गोवर्धनपुर (BHU के पास)",
+      "what": "Last big bathing day of Magh. The same day is Guru Ravidas Jayanti, when followers gather at his birthplace temple in Seer Goverdhanpur.",
+      "whatHi": "माघ का आख़िरी बड़ा स्नान। इसी दिन गुरु रविदास जयंती है, जब अनुयायी सीर गोवर्धनपुर के जन्म स्थान मंदिर में जुटते हैं।",
+      "crowd": "high",
+      "plan": "The Lanka and BHU side is crowded for several days around the Jayanti. Allow extra time on that side of the city.",
+      "planHi": "जयंती के आसपास कई दिन लंका और BHU की तरफ़ भीड़ रहती है। उस तरफ़ जाना हो तो ज़्यादा समय रखिए।",
+      "source": {
+        "label": "News On AIR – Ravidas Jayanti at Seer Goverdhanpur (1 Feb 2026)",
+        "url": "https://www.newsonair.gov.in/ravidas-jayanti-celebrated-across-country-president-murmu-extends-greetings/"
+      }
+    },
+    {
+      "id": "mahashivratri",
+      "name": "Mahashivratri",
+      "nameHi": "महाशिवरात्रि",
+      "start": "2027-03-06",
+      "where": "Kashi Vishwanath temple; Shiv Barat procession through the old city",
+      "whereHi": "काशी विश्वनाथ मंदिर; पुराने शहर में शिव बारात",
+      "what": "The biggest night of the year at Kashi Vishwanath, with darshan through the night and the Shiv Barat procession.",
+      "whatHi": "काशी विश्वनाथ में साल की सबसे बड़ी रात: रात भर दर्शन और शिव बारात।",
+      "crowd": "very-high",
+      "plan": "In 2026 the road from Maidagin to Godowlia was a no-vehicle zone and special darshan was stopped. Book early and plan to walk.",
+      "planHi": "2026 में मैदागिन से गोदौलिया तक नो-व्हीकल ज़ोन था और विशेष दर्शन बंद थे। कमरा पहले बुक कीजिए और पैदल चलने का प्लान रखिए।",
+      "guide": "mahashivratri-varanasi"
+    },
+    {
+      "id": "rangbhari-ekadashi",
+      "name": "Rangbhari Ekadashi",
+      "nameHi": "रंगभरी एकादशी",
+      "start": "2027-03-18",
+      "where": "Kashi Vishwanath temple and the lanes around it",
+      "whereHi": "काशी विश्वनाथ मंदिर और आसपास की गलियाँ",
+      "what": "The day Holi begins in Kashi: a palanquin procession of Baba Vishwanath, with gulal thrown in the temple lanes.",
+      "whatHi": "इसी दिन से काशी में होली शुरू होती है: बाबा विश्वनाथ की पालकी निकलती है और मंदिर की गलियों में गुलाल उड़ता है।",
+      "crowd": "high",
+      "plan": "Wear clothes you don't mind getting coloured. The temple lanes are very tight in the afternoon and evening.",
+      "planHi": "ऐसे कपड़े पहनिए जिन पर रंग लग जाए तो चलेगा। दोपहर और शाम को मंदिर की गलियों में बहुत भीड़ रहती है।",
+      "source": {
+        "label": "The Statesman – palanquin readied for Rangbhari Ekadashi (2026)",
+        "url": "https://www.thestatesman.com/india/centuries-old-palanquin-decked-up-for-rangbhari-ekadashi-baba-vishwanath-to-be-adorned-in-royal-khadi-attire-1503559606.html"
+      }
+    },
+    {
+      "id": "holi",
+      "name": "Holika Dahan and Holi",
+      "nameHi": "होलिका दहन और होली",
+      "start": "2027-03-21",
+      "end": "2027-03-22",
+      "where": "Across the city; ghats and old-city lanes",
+      "whereHi": "पूरे शहर में; घाट और पुराने शहर की गलियाँ",
+      "what": "Bonfires on the evening of the 21st, colours on the morning of the 22nd.",
+      "whatHi": "21 की शाम होलिका दहन, 22 की सुबह रंग।",
+      "crowd": "moderate",
+      "plan": "On the 22nd expect most shops shut and few autos or cabs until the afternoon. Don't plan a train or flight connection for that morning.",
+      "planHi": "22 को दोपहर तक ज़्यादातर दुकानें बंद रहती हैं और ऑटो-कैब कम मिलते हैं। उस सुबह ट्रेन या फ़्लाइट पकड़ने का प्लान मत रखिए।"
+    },
+    {
+      "id": "chaitra-navratri",
+      "name": "Chaitra Navratri and Ram Navami",
+      "nameHi": "चैत्र नवरात्रि और राम नवमी",
+      "start": "2027-04-07",
+      "end": "2027-04-15",
+      "where": "Durga Kund temple and other Devi temples",
+      "whereHi": "दुर्गा कुंड मंदिर और दूसरे देवी मंदिर",
+      "what": "Nine days of Devi worship, ending with Ram Navami on Thursday 15 April.",
+      "whatHi": "नौ दिन की देवी पूजा, जो गुरुवार 15 अप्रैल को राम नवमी के साथ पूरी होती है।",
+      "crowd": "moderate",
+      "plan": "Queues at Durga Kund are longest in the morning and evening. The rest of the city runs normally.",
+      "planHi": "दुर्गा कुंड में सुबह और शाम सबसे लंबी कतार रहती है। बाक़ी शहर सामान्य चलता है।",
+      "place": "/temples/durga-kund/"
+    },
+    {
+      "id": "hanuman-jayanti",
+      "name": "Hanuman Jayanti",
+      "nameHi": "हनुमान जयंती",
+      "start": "2027-04-20",
+      "where": "Sankat Mochan temple",
+      "whereHi": "संकट मोचन मंदिर",
+      "what": "Special worship at Sankat Mochan, the city's main Hanuman temple.",
+      "whatHi": "शहर के प्रमुख हनुमान मंदिर संकट मोचन में विशेष पूजा।",
+      "crowd": "moderate",
+      "plan": "The Sankat Mochan road is crowded through the day.",
+      "planHi": "संकट मोचन की सड़क पर दिन भर भीड़ रहती है।",
+      "place": "/temples/sankat-mochan/"
+    },
+    {
+      "id": "buddha-purnima",
+      "name": "Buddha Purnima",
+      "nameHi": "बुद्ध पूर्णिमा",
+      "start": "2027-05-20",
+      "where": "Sarnath",
+      "whereHi": "सारनाथ",
+      "what": "Prayers at the Buddhist temples of Sarnath, where the Buddha gave his first sermon.",
+      "whatHi": "सारनाथ के बौद्ध मंदिरों में प्रार्थना। यहीं बुद्ध ने पहला उपदेश दिया था।",
+      "crowd": "moderate",
+      "plan": "Go early: it is the hottest time of the year and Sarnath has little shade.",
+      "planHi": "सुबह जल्दी जाइए: यह साल का सबसे गर्म समय है और सारनाथ में छाँव कम है।"
+    },
+    {
+      "id": "ganga-dussehra",
+      "name": "Ganga Dussehra",
+      "nameHi": "गंगा दशहरा",
+      "start": "2027-06-13",
+      "where": "Dashashwamedh Ghat and other ghats",
+      "whereHi": "दशाश्वमेध घाट और दूसरे घाट",
+      "what": "The day the Ganga is said to have come down to earth: a morning dip and a larger evening aarti.",
+      "whatHi": "गंगा के धरती पर आने का दिन: सुबह स्नान और शाम को बड़ी आरती।",
+      "crowd": "moderate",
+      "plan": "Reach the ghat well before the evening aarti for a place to sit.",
+      "planHi": "बैठने की जगह चाहिए तो शाम की आरती से काफ़ी पहले घाट पहुँचिए।",
+      "place": "/ghats/dashashwamedh-ghat/"
+    },
+    {
+      "id": "sawan",
+      "name": "Sawan (Shravan) month",
+      "nameHi": "सावन का महीना",
+      "start": "2027-07-19",
+      "end": "2027-08-17",
+      "where": "Kashi Vishwanath temple; kanwar routes into the city",
+      "whereHi": "काशी विश्वनाथ मंदिर; शहर में आने वाले काँवड़ मार्ग",
+      "what": "A month of Shiva worship. The five Mondays are the peak: 19 and 26 July, and 2, 9 and 16 August.",
+      "whatHi": "शिव पूजा का महीना। पाँच सोमवार सबसे भीड़ वाले हैं: 19 और 26 जुलाई, 2, 9 और 16 अगस्त।",
+      "crowd": "very-high",
+      "plan": "On the first Sawan Monday of 2026 about four lakh people were reported at Kashi Vishwanath. Avoid Mondays for darshan if you can, and expect the river to be high in the monsoon.",
+      "planHi": "2026 के पहले सावन सोमवार को काशी विश्वनाथ में लगभग चार लाख लोगों के आने की ख़बर थी। हो सके तो दर्शन के लिए सोमवार छोड़िए। बरसात में गंगा का पानी भी चढ़ा रहता है।",
+      "place": "/temples/kashi-vishwanath/",
+      "source": {
+        "label": "Amar Ujala – four lakh devotees at Kashi Vishwanath on the first Sawan Monday (3 Aug 2026, Hindi)",
+        "url": "https://www.amarujala.com/video/uttar-pradesh/varanasi/video-four-lakh-devotees-offered-prayers-at-the-kashi-vishwanath-temple-2026-08-03"
+      }
+    },
+    {
+      "id": "janmashtami",
+      "name": "Krishna Janmashtami",
+      "nameHi": "कृष्ण जन्माष्टमी",
+      "start": "2027-08-25",
+      "where": "Krishna temples across the city",
+      "whereHi": "शहर भर के कृष्ण मंदिर",
+      "what": "Midnight worship for the birth of Krishna.",
+      "whatHi": "कृष्ण जन्म पर आधी रात की पूजा।",
+      "crowd": "low",
+      "plan": "No special planning needed for visitors.",
+      "planHi": "यात्रियों को कोई ख़ास तैयारी नहीं करनी है।"
+    },
+    {
+      "id": "pitru-paksha",
+      "name": "Pitru Paksha",
+      "nameHi": "पितृ पक्ष",
+      "start": "2027-09-16",
+      "end": "2027-09-29",
+      "where": "Ganga ghats and Pishach Mochan Kund",
+      "whereHi": "गंगा घाट और पिशाच मोचन कुंड",
+      "what": "The fortnight when families come to Kashi to perform shraddh and pind daan for their ancestors.",
+      "whatHi": "वह पखवाड़ा जब परिवार पितरों का श्राद्ध और पिंडदान करने काशी आते हैं।",
+      "crowd": "moderate",
+      "plan": "Fix the priest's fee before the ritual starts. The last day, 29 September, is the busiest.",
+      "planHi": "पूजा शुरू होने से पहले पंडित जी की दक्षिणा तय कर लीजिए। आख़िरी दिन, 29 सितंबर, सबसे भीड़ वाला होता है।"
+    },
+    {
+      "id": "navratri-dussehra",
+      "name": "Navratri, Durga Puja and Dussehra",
+      "nameHi": "नवरात्रि, दुर्गा पूजा और दशहरा",
+      "start": "2027-09-30",
+      "end": "2027-10-09",
+      "where": "Durga Puja pandals across the city; Ramlila grounds",
+      "whereHi": "शहर भर के दुर्गा पूजा पंडाल; रामलीला मैदान",
+      "what": "Nine nights of Devi worship and Durga Puja pandals, ending with Dussehra on Saturday 9 October.",
+      "whatHi": "नौ रातों की देवी पूजा और दुर्गा पूजा पंडाल, जो शनिवार 9 अक्टूबर को दशहरे के साथ पूरे होते हैं।",
+      "crowd": "high",
+      "plan": "On the last few evenings the roads near the big pandals are slow. Move around in the daytime.",
+      "planHi": "आख़िरी कुछ शामों को बड़े पंडालों के पास सड़कें धीमी रहती हैं। दिन में घूमिए।"
+    },
+    {
+      "id": "diwali",
+      "name": "Dhanteras, Diwali and Annakut",
+      "nameHi": "धनतेरस, दिवाली और अन्नकूट",
+      "start": "2027-10-27",
+      "end": "2027-10-30",
+      "where": "Annapurna temple (next to Kashi Vishwanath); markets; ghats",
+      "whereHi": "अन्नपूर्णा मंदिर (काशी विश्वनाथ के बग़ल में); बाज़ार; घाट",
+      "what": "Dhanteras on 27 October, Diwali on 29 October, Annakut on 30 October. The golden idol of Annapurna is shown only around these days each year.",
+      "whatHi": "27 अक्टूबर को धनतेरस, 29 को दिवाली, 30 को अन्नकूट। अन्नपूर्णा की स्वर्ण प्रतिमा के दर्शन साल में सिर्फ़ इन्हीं दिनों होते हैं।",
+      "crowd": "high",
+      "plan": "Long queues were reported at Annapurna on Dhanteras 2026. The exact darshan days and timings are announced by the temple, so check before you go.",
+      "planHi": "2026 की धनतेरस पर अन्नपूर्णा मंदिर में लंबी कतारों की ख़बर थी। दर्शन के दिन और समय मंदिर बताता है, इसलिए जाने से पहले देख लीजिए।",
+      "source": {
+        "label": "UNI – queues for the golden Annapurna darshan on Dhanteras (6 Nov 2026)",
+        "url": "https://www.uniindia.com/north-india/religious-kashi-annapurna-dhanteras/237506"
+      }
+    },
+    {
+      "id": "chhath",
+      "name": "Chhath Puja",
+      "nameHi": "छठ पूजा",
+      "start": "2027-11-04",
+      "end": "2027-11-05",
+      "where": "All Ganga ghats, and ponds across the city",
+      "whereHi": "सभी गंगा घाट और शहर के तालाब",
+      "what": "Offerings to the setting sun on the evening of 4 November and to the rising sun on the morning of 5 November.",
+      "whatHi": "4 नवंबर की शाम डूबते सूरज को और 5 नवंबर की सुबह उगते सूरज को अर्घ्य।",
+      "crowd": "high",
+      "plan": "Ghat steps are full on both occasions, so boat rides and the evening aarti are harder to reach on the 4th.",
+      "planHi": "दोनों समय घाट की सीढ़ियाँ भरी रहती हैं, इसलिए 4 तारीख़ को नाव और शाम की आरती तक पहुँचना मुश्किल होता है।"
+    },
+    {
+      "id": "dev-deepawali",
+      "name": "Dev Deepawali",
+      "nameHi": "देव दीपावली",
+      "start": "2027-11-14",
+      "expected": true,
+      "where": "Every ghat along the Ganga",
+      "whereHi": "गंगा के सभी घाट",
+      "what": "The ghats are lit with lakhs of diyas on the evening of Kartik Purnima. In 2026 more than 11 lakh diyas were planned.",
+      "whatHi": "कार्तिक पूर्णिमा की शाम घाट लाखों दीयों से जगमगाते हैं। 2026 में 11 लाख से ज़्यादा दीयों की तैयारी थी।",
+      "crowd": "very-high",
+      "plan": "The busiest evening of the year. Book rooms and boats well ahead: traffic police restricted vehicles for the day in 2026. Kartik Purnima is 14 November; the city confirms the celebration date closer to the time.",
+      "planHi": "साल की सबसे भीड़ वाली शाम। कमरा और नाव काफ़ी पहले बुक कीजिए: 2026 में ट्रैफ़िक पुलिस ने उस दिन गाड़ियों पर रोक लगाई थी। कार्तिक पूर्णिमा 14 नवंबर को है; आयोजन की तारीख़ की पुष्टि शहर प्रशासन पास आने पर करता है।",
+      "source": {
+        "label": "The Hans India – Varanasi traffic restrictions for Dev Deepawali (Nov 2026)",
+        "url": "https://www.thehansindia.com/news/national/varanasi-imposes-traffic-restrictions-ahead-of-dev-deepawali-celebrations-today-1145293"
+      }
+    }
+  ],
+  "unscheduled": [
+    {
+      "name": "Ramlila of Ramnagar",
+      "nameHi": "रामनगर की रामलीला",
+      "note": "A month-long Ramlila staged across Ramnagar, usually in September and October.",
+      "noteHi": "रामनगर में महीने भर चलने वाली रामलीला, आम तौर पर सितंबर-अक्टूबर में।"
+    },
+    {
+      "name": "Bharat Milap at Nati Imli",
+      "nameHi": "नाटी इमली का भरत मिलाप",
+      "note": "A short, very crowded evening event just after Dussehra.",
+      "noteHi": "दशहरे के ठीक बाद शाम का छोटा, लेकिन बहुत भीड़ वाला आयोजन।"
+    },
+    {
+      "name": "Nag Nathaiya at Tulsi Ghat",
+      "nameHi": "तुलसी घाट की नाग नथैया",
+      "note": "An enactment of Krishna subduing the serpent Kaliya, a few days after Diwali.",
+      "noteHi": "कृष्ण के कालिया नाग को नाथने की लीला, दिवाली के कुछ दिन बाद।"
+    },
+    {
+      "name": "Ganga Mahotsav",
+      "nameHi": "गंगा महोत्सव",
+      "note": "A music and culture festival held by the state tourism department in the days before Dev Deepawali.",
+      "noteHi": "देव दीपावली से पहले के दिनों में राज्य पर्यटन विभाग का संगीत और संस्कृति उत्सव।"
+    }
+  ]
+}

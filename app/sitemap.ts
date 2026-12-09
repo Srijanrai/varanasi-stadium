@@ -5,6 +5,7 @@ import { getLiveCollections } from "@/lib/data/collections";
 import { getAreas, getHindiPost, getMatches, getPosts, getStadium } from "@/lib/data/content";
 import { listingUrl } from "@/lib/seo/jsonld";
 import { HINDI_LISTING_PAIRS } from "@/lib/hindi";
+import { CALENDAR_PATH, CALENDAR_PATH_HI, getFestivalCalendar } from "@/lib/data/calendar";
 
 // Built once at build time (the site is a static export).
 export const dynamic = "force-static";
@@ -35,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/stadium/construction-updates/"), lastModified: stadiumDate },
     ...pair("/stadium/seating-gates-parking/", "/hi/stadium/seating-gates-parking/", 0.8, 0.7),
     ...pair("/stadium/wpl-2027/", "/hi/stadium/wpl-2027/", 0.7, 0.6),
+    ...pair(CALENDAR_PATH, CALENDAR_PATH_HI, 0.8, 0.8).map((e) => ({ ...e, lastModified: getFestivalCalendar().lastChecked })),
     ...(getListings().length ? [{ url: absoluteUrl("/areas/") }] : []),
     ...(getLiveCategories().length ? [{ url: absoluteUrl("/explore/"), priority: 0.8 }] : []),
     ...(["blog", "guides", "festivals"] as const).filter((k) => getPosts(k).some((p) => p.status === "published")).map((k) => ({ url: absoluteUrl(`/${k}/`) })),

@@ -11,6 +11,14 @@
   "status": "completed",
   "result": "Uttar Pradesh Under-19 won by 4 wickets. Pondicherry Under-19 113 and 297; Uttar Pradesh Under-19 240 and 171/6.",
   "resultHi": "उत्तर प्रदेश अंडर-19 ने 4 विकेट से जीत दर्ज की। पुदुचेरी अंडर-19: 113 और 297; उत्तर प्रदेश अंडर-19: 240 और 171/6।",
+  "innings": [
+    { "team": "Pondicherry Under-19, 1st innings", "teamHi": "पुदुचेरी अंडर-19, पहली पारी", "score": "113", "overs": "52.2" },
+    { "team": "Uttar Pradesh Under-19, 1st innings", "teamHi": "उत्तर प्रदेश अंडर-19, पहली पारी", "score": "240", "overs": "80.0" },
+    { "team": "Pondicherry Under-19, 2nd innings", "teamHi": "पुदुचेरी अंडर-19, दूसरी पारी", "score": "297", "overs": "116.5" },
+    { "team": "Uttar Pradesh Under-19, 2nd innings", "teamHi": "उत्तर प्रदेश अंडर-19, दूसरी पारी", "score": "171/6", "overs": "39.3" }
+  ],
+  "summary": "Pondicherry batted first and were all out for 113. Uttar Pradesh replied with 240, a first-innings lead of 127. Pondicherry made 297 in their second innings, which left Uttar Pradesh 171 to win, and they got there for the loss of six wickets in 39.3 overs.",
+  "summaryHi": "पुदुचेरी ने पहले बल्लेबाज़ी की और पूरी टीम 113 रन पर आउट हो गई। उत्तर प्रदेश ने जवाब में 240 रन बनाए और पहली पारी में 127 रन की बढ़त ली। पुदुचेरी ने दूसरी पारी में 297 रन बनाए, जिससे उत्तर प्रदेश को जीत के लिए 171 रन का लक्ष्य मिला। उत्तर प्रदेश ने 39.3 ओवर में छह विकेट खोकर यह लक्ष्य हासिल कर लिया।",
   "officialSourceUrl": "https://www.bcci.tv/matches/c55feee1-3a3e-458e-8d9a-e84647e92553/uttar-pradesh-under-19s-vs-pondicherry",
   "endDate": "2026-12-06",
   "titleHi": "उत्तर प्रदेश अंडर-19 बनाम पुदुचेरी अंडर-19",

@@ -46,12 +46,13 @@ function Meta({ p }: { p: Post }) {
   );
 }
 
-export function PostIndex({ kind, title, lead }: { kind: PostKind; title: string; lead: string }) {
+export function PostIndex({ kind, title, lead, top }: { kind: PostKind; title: string; lead: string; top?: React.ReactNode }) {
   const posts = getPosts(kind);
   return (
     <Container>
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: LABEL[kind], path: `/${kind}/` }]} />
       <PageIntro title={title} lead={lead} />
+      {top}
       {posts.length === 0 ? (
         <p className="bg-soft p-5">Nothing here yet. Our first pieces are on the way.</p>
       ) : (
