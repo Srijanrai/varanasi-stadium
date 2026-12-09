@@ -28,7 +28,7 @@ const HINDI_PAIRS: Record<string, string> = {
   ...HINDI_LISTING_PAIRS,
 };
 
-export function Header({ categories }: { categories: NavItem[] }) {
+export function Header({ categories, hindiPosts = [] }: { categories: NavItem[]; /** English paths of posts that have a Hindi twin at /hi<path> */ hindiPosts?: string[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
@@ -38,8 +38,10 @@ export function Header({ categories }: { categories: NavItem[] }) {
   // Each match page has a Hindi twin at the same slug.
   const isMatch = /^\/(hi\/)?stadium\/matches\/[^/]+\/$/.test(pathname);
   // The link for the language you are already reading stays on the current page.
-  const englishHref = !isHindi ? pathname : isMatch ? pathname.replace(/^\/hi/, "") : (Object.entries(HINDI_PAIRS).find(([, hi]) => hi === pathname)?.[0] ?? "/");
-  const hindiHref = isHindi ? pathname : isMatch ? `/hi${pathname}` : (HINDI_PAIRS[pathname] ?? "/hi/");
+  const isPost = hindiPosts.includes(pathname.replace(/^\/hi/, ""));
+  const twin = isMatch || isPost;
+  const englishHref = !isHindi ? pathname : twin ? pathname.replace(/^\/hi/, "") : (Object.entries(HINDI_PAIRS).find(([, hi]) => hi === pathname)?.[0] ?? "/");
+  const hindiHref = isHindi ? pathname : twin ? `/hi${pathname}` : (HINDI_PAIRS[pathname] ?? "/hi/");
 
   return (
     <header className="sticky top-0 z-40 bg-navy text-on-navy shadow-[0_1px_0_rgba(255,255,255,0.06)]">

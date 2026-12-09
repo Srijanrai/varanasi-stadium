@@ -1,4 +1,4 @@
-import { getPost } from "@/lib/data/content";
+import { getHindiPost, getPost } from "@/lib/data/content";
 import { pageMeta } from "@/lib/seo/meta";
 import { PostView, postParams } from "@/components/PostPages";
 
@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
     title: p.title,
     description: p.summary,
     path: `/festivals/${p.slug}/`,
+    hindiPath: getHindiPost("festivals", p.slug) ? `/hi/festivals/${p.slug}/` : undefined,
     noindex: p.status !== "published",
     image: cover ? { url: cover.src, width: cover.width, height: cover.height, alt: cover.alt } : undefined,
   });

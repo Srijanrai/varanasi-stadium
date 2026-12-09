@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getMatches, getNextMatch, getPosts, getSiteImages, getStadium } from "@/lib/data/content";
+import { getHindiPost, getMatches, getNextMatch, getPosts, getSiteImages, getStadium } from "@/lib/data/content";
 import { getListing, getLiveCategories } from "@/lib/data/listings";
 import { pageMeta } from "@/lib/seo/meta";
 import { webPageJsonLd } from "@/lib/seo/jsonld";
@@ -121,7 +121,7 @@ export default function HindiHomePage() {
             .map((m) => ({ title: m.titleHi ?? m.title, href: `/hi/stadium/matches/${m.slug}/`, start: m.date!.slice(0, 10), end: m.endDate ?? m.date!.slice(0, 10), entry: m.entry }))}
           festivals={getPosts("festivals")
             .filter((p) => p.event)
-            .map((p) => ({ name: p.event!.nameHi ?? p.event!.name.replace(/ in Varanasi$/, ""), href: `/festivals/${p.slug}/`, start: p.event!.startDate, end: p.event!.endDate ?? p.event!.startDate }))}
+            .map((p) => ({ name: p.event!.nameHi ?? p.event!.name.replace(/ in Varanasi$/, ""), href: getHindiPost("festivals", p.slug) ? `/hi/festivals/${p.slug}/` : `/festivals/${p.slug}/`, start: p.event!.startDate, end: p.event!.endDate ?? p.event!.startDate }))}
           aartiHref={aarti ? "/guides/ganga-aarti-varanasi-timings/" : null}
         />
       </Container>

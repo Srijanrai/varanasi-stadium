@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@/components/Analytics";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 import { getListings, getLiveCategories } from "@/lib/data/listings";
-import { getPosts } from "@/lib/data/content";
+import { getHindiPosts, getPosts } from "@/lib/data/content";
 
 // Figtree for all Latin text; Hind covers Devanagari (Figtree has no Hindi glyphs).
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
@@ -53,7 +53,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Header categories={[...nav, ...(getPosts("guides").length ? [{ href: "/guides/", label: "Guides" }] : [])]} />
+        <Header
+          categories={[...nav, ...(getPosts("guides").length ? [{ href: "/guides/", label: "Guides" }] : [])]}
+          hindiPosts={getHindiPosts("festivals").map((p) => `/festivals/${p.slug}/`)}
+        />
         <main id="main" className="flex-1">
           {children}
         </main>

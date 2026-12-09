@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
 import { getLiveCategories, getListings, isAreaIndexable } from "@/lib/data/listings";
 import { getLiveCollections } from "@/lib/data/collections";
-import { getAreas, getMatches, getPosts, getStadium } from "@/lib/data/content";
+import { getAreas, getHindiPost, getMatches, getPosts, getStadium } from "@/lib/data/content";
 import { listingUrl } from "@/lib/seo/jsonld";
 import { HINDI_LISTING_PAIRS } from "@/lib/hindi";
 
@@ -61,8 +61,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const a of getAreas().filter((a) => isAreaIndexable(a.slug)))
     entries.push({ url: absoluteUrl(`/areas/${a.slug}/`) });
   for (const kind of ["blog", "guides", "festivals"] as const)
-    for (const p of getPosts(kind).filter((p) => p.status === "published"))
-      entries.push({ url: absoluteUrl(`/${kind}/${p.slug}/`), lastModified: p.updatedAt });
+    for (const p of getPosts(kind).filter((p) => p.status === "published")) {
+      const hi = getHindiPost(kind, p.slug);
+      const en = `/${kind}/${p.slug}/`;
+      entries.push({ url: absoluteUrl(en), lastModified: p.updatedAt, ...(hi ? { alternates: { languages: { "hi-IN": absoluteUrl(`/hi${en}`) } } } : {}) });
+      if (hi) entries.push({ url: absoluteUrl(`/hi${en}`), lastModified: hi.updatedAt, alternates: { languages: { "en-IN": absoluteUrl(en) } } });
+    }
 
   return entries;
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPost, getPosts, type Post, type PostKind } from "@/lib/data/content";
+import { getHindiPost, getHindiPosts, getPost, getPosts, type Post, type PostKind } from "@/lib/data/content";
+import { HINDI_LISTING_PAIRS } from "@/lib/hindi";
 import { getCategoryByPath } from "@/lib/categories";
 import { getListing } from "@/lib/data/listings";
 import { articleJsonLd, eventJsonLd, listingUrl } from "@/lib/seo/jsonld";
@@ -17,9 +18,9 @@ import { Breadcrumbs, Container, DraftNotice, FaqList, PageIntro, SectionHeading
 const LABEL: Record<PostKind, string> = { blog: "News", guides: "Guides", festivals: "Festivals" };
 
 /** "Fri, 15 Jan 2027", or a range when the festival runs over several days. */
-function eventDate(e: NonNullable<Post["event"]>) {
+function eventDate(e: NonNullable<Post["event"]>, locale: "en-IN" | "hi-IN" = "en-IN") {
   const f = (iso: string) =>
-    new Date(`${iso}T00:00:00+05:30`).toLocaleDateString("en-IN", {
+    new Date(`${iso}T00:00:00+05:30`).toLocaleDateString(locale, {
       weekday: "short",
       day: "numeric",
       month: "short",
@@ -233,6 +234,153 @@ export function PostView({ kind, slug }: { kind: PostKind; slug: string }) {
       {p.event && <JsonLd data={eventJsonLd(p.event, p, path, place?.name)} />}
     </Container>
   );
+}
+
+const LABEL_HI: Record<PostKind, string> = { blog: "ख़बरें", guides: "गाइड", festivals: "त्योहार" };
+
+/** Hindi version of a post (content/<kind>/hi/<slug>.md). Same layout as PostView, with Hindi labels. */
+export function HindiPostView({ kind, slug }: { kind: PostKind; slug: string }) {
+  const p = getHindiPost(kind, slug);
+  if (!p) notFound();
+  const path = `/hi/${kind}/${p.slug}/`;
+  const place = placeFor(p);
+  const placeHi = place ? HINDI_LISTING_PAIRS[listingUrl(place)] : undefined;
+  const related = getHindiPosts(kind).filter((x) => x.slug !== p.slug).slice(0, 3);
+  const date = (iso: string) => formatDate(iso, "hi-IN");
+
+  return (
+    <div lang="hi">
+      <Container>
+        <Breadcrumbs
+          items={[
+            { name: "होम", path: "/hi/" },
+            { name: LABEL_HI[kind], path: `/${kind}/` },
+            { name: p.title, path },
+          ]}
+        />
+        <article>
+          <PageIntro title={p.title} lead={p.summary}>
+            <p className="mt-4 text-sm text-muted">
+              लेखक: {p.author} · प्रकाशित {date(p.publishedAt)}
+              {p.updatedAt !== p.publishedAt && <> · अपडेट {date(p.updatedAt)}</>} · पढ़ने में {p.readingMinutes} मिनट
+            </p>
+            {p.status === "draft" && <DraftNotice />}
+          </PageIntro>
+
+          {p.event && (
+            <div className="mb-8 flex max-w-[66ch] items-start gap-4 rounded-2xl bg-[var(--cream)] p-5">
+              <span className="icon-tile h-11 w-11 shrink-0">
+                <IconCalendar className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold text-muted">अगली तारीख़</p>
+                <p className="mt-0.5 text-lg font-bold">{eventDate(p.event, "hi-IN")}</p>
+                {p.event.dateNote && <p className="mt-1 text-sm leading-relaxed text-muted">{p.event.dateNote}</p>}
+              </div>
+            </div>
+          )}
+
+          {p.photos[0] && (
+            <figure className="mb-8">
+              <Photo photo={p.photos[0]} aspect="aspect-[16/9]" sizes="(min-width:1152px) 1104px, 100vw" priority className="rounded-[20px]" />
+              <PhotoCredit photo={p.photos[0]} className="mt-1.5" />
+            </figure>
+          )}
+
+          {p.toc.length >= 3 && (
+            <nav aria-label="इस गाइड में" className="mb-8 max-w-[66ch] rounded-2xl bg-soft p-5">
+              <p className="text-xs font-semibold text-muted">इस गाइड में</p>
+              <ol className="mt-2 list-decimal space-y-1.5 pl-5">
+                {p.toc.map((t) => (
+                  <li key={t.id}>
+                    <a href={`#${t.id}`} className="link">
+                      {t.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
+          {/* Markdown from our own repo files — trusted content. */}
+          <div className="prose-local leading-relaxed" dangerouslySetInnerHTML={{ __html: p.html }} />
+
+          {place && (
+            <Link href={placeHi ?? listingUrl(place)} hrefLang={placeHi ? undefined : "en"} className="card group mt-10 flex max-w-[66ch] items-start gap-4 p-5">
+              <span className="icon-tile h-11 w-11 shrink-0">
+                <IconPin className="h-5 w-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-semibold text-muted">इस गाइड की जगह</span>
+                <span className="mt-0.5 block font-semibold group-hover:text-gold-ink">{place.nameHi ?? place.name}</span>
+                <span className="mt-1 block text-sm text-muted">
+                  समय, नक्शा और पहुँचने का तरीक़ा{placeHi ? "" : " (अंग्रेज़ी में)"}
+                </span>
+              </span>
+              <IconChevron className="mt-3 h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          )}
+
+          {p.faqs.length > 0 && (
+            <section className="mt-12 max-w-3xl" aria-labelledby="faq">
+              <SectionHeading id="faq">लोग क्या पूछते हैं</SectionHeading>
+              <FaqList faqs={p.faqs} />
+              <p className="mt-2 text-xs text-muted">जवाबों की आख़िरी जाँच: {date(p.updatedAt)}</p>
+            </section>
+          )}
+
+          <aside role="note" className="mt-10 max-w-[66ch] rounded-2xl bg-soft p-5 text-sm leading-relaxed">
+            <p className="font-semibold">यह जानकारी बदल सकती है</p>
+            <p className="mt-1 text-muted">
+              इस पेज की तारीख़ें, समय, भीड़ के इंतज़ाम और नियम नीचे दिए स्रोतों से हैं और आख़िरी बार {date(p.updatedAt)} को जाँचे गए। मौसम,
+              भीड़ या सरकारी आदेश से ये बदल सकते हैं, इसलिए जाने से पहले स्थानीय स्तर पर पक्का कर लें।{" "}
+              <Link href="/contact/" hrefLang="en" className="link">
+                कुछ पुराना दिखा? हमें बताइए
+              </Link>
+              ।
+            </p>
+          </aside>
+
+          <div className="mt-8 space-y-4">
+            <Sources sources={p.sources} label="स्रोत:" />
+            <div className="flex flex-wrap items-center gap-4">
+              <ShareWhatsApp text={p.title} label="WhatsApp पर भेजें" />
+              <Link href={`/${kind}/${p.slug}/`} hrefLang="en" className="link text-sm">
+                Read this page in English
+              </Link>
+            </div>
+          </div>
+        </article>
+
+        {related.length > 0 && (
+          <section className="mt-14">
+            <SectionHeading>आगे पढ़ें</SectionHeading>
+            <ul className="grid gap-4 md:grid-cols-3">
+              {related.map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/hi/${kind}/${r.slug}/`} className="card group block h-full p-5">
+                    {r.event && <span className="text-xs font-semibold text-gold-ink">{eventDate(r.event, "hi-IN")}</span>}
+                    <h3 className="mt-2 text-[1.1rem] font-bold leading-snug group-hover:text-gold-ink">{r.title}</h3>
+                    <p className="mt-2 line-clamp-2 text-sm text-muted">{r.summary}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <div className="mt-14">
+          <AlertCta from={`hi-${kind}-post`} lang="hi" />
+        </div>
+        <JsonLd data={{ ...articleJsonLd(p, path), inLanguage: "hi-IN" }} />
+      </Container>
+    </div>
+  );
+}
+
+export function hindiPostParams(kind: PostKind) {
+  const params = getHindiPosts(kind).map((p) => ({ slug: p.slug }));
+  return params.length ? params : [{ slug: "no-posts-yet" }];
 }
 
 export function postParams(kind: PostKind) {

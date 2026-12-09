@@ -131,7 +131,7 @@ const slugify = (s: string) =>
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** Caption crediting a third-party photo, matching the wording of <PhotoCredit>. */
-function creditHtml(p: z.infer<typeof PhotoSchema>) {
+function creditHtml(p: z.infer<typeof PhotoSchema>, label = "Photo") {
   if (p.license === "own" && !p.sourceUrl) return esc(p.credit);
   const who = p.sourceUrl ? `<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener nofollow">${esc(p.credit)}</a>` : esc(p.credit);
   const licence = p.licenseName
@@ -139,10 +139,10 @@ function creditHtml(p: z.infer<typeof PhotoSchema>) {
       ? `, <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener nofollow license">${esc(p.licenseName)}</a>`
       : `, ${esc(p.licenseName)}`
     : "";
-  return `Photo: ${who}${p.edited ? `, ${esc(p.edited.toLowerCase())}` : ""}${licence}`;
+  return `${label}: ${who}${p.edited ? `, ${esc(p.edited.toLowerCase())}` : ""}${licence}`;
 }
 
-function renderPost(content: string, photos: z.infer<typeof PhotoSchema>[] = [], file = "") {
+function renderPost(content: string, photos: z.infer<typeof PhotoSchema>[] = [], file = "", photoLabel = "Photo") {
   const used = new Map<string, number>();
   const idFor = (text: string) => {
     const base = slugify(text);
@@ -165,7 +165,7 @@ function renderPost(content: string, photos: z.infer<typeof PhotoSchema>[] = [],
       image({ href, text }) {
         const p = photos.find((x) => x.src === href);
         if (!p) throw new Error(`${file}: image ${href} isn't listed under photos in the frontmatter`);
-        return `<figure class="post-figure"><img src="${esc(p.src)}" alt="${esc(text || p.alt)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" /><figcaption>${creditHtml(p)}</figcaption></figure>`;
+        return `<figure class="post-figure"><img src="${esc(p.src)}" alt="${esc(text || p.alt)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" /><figcaption>${creditHtml(p, photoLabel)}</figcaption></figure>`;
       },
     },
   });
@@ -213,6 +213,52 @@ export const getPosts = cache((kind: PostKind): Post[] => {
 });
 
 export const getPost = (kind: PostKind, slug: string) => getPosts(kind).find((p) => p.slug === slug);
+
+/* ---------- Hindi versions of posts ---------- */
+
+// A Hindi version lives at content/<kind>/hi/<same slug>.md. It carries only the translated text;
+// dates, photos, sources, author and place come from the English post, so there is one place to update them.
+const HindiPostFrontmatter = z.object({
+  title: z.string(),
+  summary: z.string().max(170),
+  updatedAt: z.string(),
+  faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+  /** Hindi text for the note under the festival date. */
+  dateNote: z.string().optional(),
+  /** Hindi alt text for the cover photo. */
+  coverAlt: z.string().optional(),
+});
+
+export const getHindiPosts = cache((kind: PostKind): Post[] => {
+  const dir = path.join(CONTENT_DIR, kind, "hi");
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".md"))
+    .flatMap((f) => {
+      const file = `${kind}/hi/${f}`;
+      const en = getPost(kind, f.replace(/\.md$/, ""));
+      if (!en) return []; // English post is a hidden draft, or was removed
+      const { data, content } = matter(fs.readFileSync(path.join(dir, f), "utf8"));
+      const fm = HindiPostFrontmatter.safeParse(data);
+      if (!fm.success) throw new Error(`Invalid frontmatter in ${file}: ${fm.error.message}`);
+      if (/\[(VERIFY|ADD FIRST-HAND)/.test(content)) throw new Error(`Can't publish ${file}: remove [VERIFY]/[ADD FIRST-HAND] markers`);
+      const { dateNote, coverAlt, ...text } = fm.data;
+      const photos = en.photos.map((p, i) => (i === 0 && coverAlt ? { ...p, alt: coverAlt } : p));
+      return [
+        {
+          ...en,
+          ...text,
+          photos,
+          event: en.event ? { ...en.event, name: en.event.nameHi ?? en.event.name, dateNote } : undefined,
+          ...renderPost(content, en.photos, file, "फ़ोटो"),
+          readingMinutes: Math.max(1, Math.round(content.trim().split(/\s+/).length / 200)),
+        },
+      ];
+    });
+});
+
+export const getHindiPost = (kind: PostKind, slug: string) => getHindiPosts(kind).find((p) => p.slug === slug);
 
 /* ---------- FAQs ---------- */
 
